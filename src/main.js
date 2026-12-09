@@ -1312,7 +1312,7 @@ import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS a
   function Vx(i) {
     let e = new Et(),
       t = {
-        bg: "#f5f2fb",
+        bg: "#f7f4ef",
         az: null,
         lift: 0,
         key: [-3, 6, 4],
@@ -1324,7 +1324,7 @@ import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS a
     if (i === "studio") {
       let c = new Te(new Dn(60, 60), new Ga({ opacity: 0.16 }));
       ((c.rotation.x = -Math.PI / 2), (c.receiveShadow = !0), e.add(c));
-      let l = new Te(new Hi(1.9, 1.95, 0.08, 96), Lt("#ebe4f8", 0.85));
+      let l = new Te(new Hi(1.9, 1.95, 0.08, 96), Lt("#ebe4d9", 0.85));
       return (
         (l.position.y = 0.04),
         (l.receiveShadow = !0),
@@ -1421,7 +1421,7 @@ import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS a
           (u.receiveShadow = !0),
           e.add(u));
       }
-      let l = new Te(new za(1.9, 80), Lt("#e7e0f6", 1));
+      let l = new Te(new za(1.9, 80), Lt("#e9e2d6", 1));
       ((l.rotation.x = -Math.PI / 2),
         l.position.set(0, 0.006, 0.3),
         (l.receiveShadow = !0),
@@ -2334,19 +2334,19 @@ import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS a
     Th = new lo(),
     df = {
       travertino: "#f4ede4",
-      kafes: "#f8ece8",
-      nero: "#ece9e7",
-      lina: "#eef1e8",
-      gece: "#e9e9f0",
-      lune: "#efe9fb",
-      orbit: "#fdebe2",
-      saray: "#e6eefa",
-      atlas: "#e7f2e8",
-      velour: "#f8e6ec",
-      damask: "#ece8f8",
-      sanjan: "#fbe8ee",
-      buta: "#fbf1df",
-      cubuklu: "#eff1e5",
+      kafes: "#f5efe8",
+      nero: "#ece8e3",
+      lina: "#efede6",
+      gece: "#eceae6",
+      lune: "#f2ede6",
+      orbit: "#f6ece4",
+      saray: "#eeebe6",
+      atlas: "#ecefe8",
+      velour: "#f4ebe7",
+      damask: "#efebe6",
+      sanjan: "#f5ece9",
+      buta: "#f6efe2",
+      cubuklu: "#eff0e8",
     },
     ff = (i) => (tt[i].kind === "f" ? i : "cube"),
     Rh = (i) => (tt[i].orig ? "orig" : tt[i].own[0]),
@@ -2459,8 +2459,8 @@ import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS a
   </section>
   <section class="halls">
     <a class="hall wide" href="#yemek" style="--tint:#f4ede4"><span class="hw">${Z(ne("nav.d"))}</span><span class="hs" data-slot="travertino" data-fid="sand"></span><span class="hd">${Z(ne("col.d"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
-    <a class="hall" href="#mobilya" style="--tint:#efe9fb"><span class="hw">${Z(ne("nav.f"))}</span><span class="hs" data-slot="lune" data-fid="champagne"></span><span class="hd">${Z(ne("col.f"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
-    <a class="hall" href="#tekstil" style="--tint:#fbe8ee"><span class="hw">${Z(ne("nav.t"))}</span><span class="hs" data-slot="cube" data-fid="peacock"></span><span class="hd">${Z(ne("col.t"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
+    <a class="hall" href="#mobilya" style="--tint:#ebe8e2"><span class="hw">${Z(ne("nav.f"))}</span><span class="hs" data-slot="lune" data-fid="champagne"></span><span class="hd">${Z(ne("col.f"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
+    <a class="hall" href="#tekstil" style="--tint:#f3e7df"><span class="hw">${Z(ne("nav.t"))}</span><span class="hs" data-slot="cube" data-fid="peacock"></span><span class="hd">${Z(ne("col.t"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
   </section>
   <section class="band"><div class="wrap"><div class="hrow"><h2>${Z(ne("home.rail"))}</h2><a class="lnk" href="#mobilya">${Z(ne("feat.all"))}</a></div>
     <div class="rail">${[...Dl("d"), ...Dl("f"), "velour", "damask"].map((i) => `<a class="ri" href="${tt[i].kind === "f" ? "#urun-" : "#kumas-"}${i}" data-fly="${i}" style="--tint:${df[i]}"><span class="rs" data-slot="${ff(i)}" data-fid="${Rh(i)}"></span><b>${Z(tt[i].name)}</b><small>${Z(bn(tt[i].type))}</small></a>`).join("")}</div></div></section>
