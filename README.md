@@ -37,5 +37,7 @@ Teklif formunun e-posta göndermesi için Project → Settings → Environment V
 
 Anahtar girilmezse form, ziyaretçinin e-posta uygulamasını hazır mesajla açar (`CONTACT_TO` tanımlıysa).
 
-- Yemek takımı 3B modelleri: `src/dining.js` (prosedürel three.js, ek dosya yok)
+- Kod yapısı: `src/data.js` (metinler, kumaşlar, ürünler), `src/main.js` (arayüz), `src/engine.js` (three.js; yalnız ürün ve oda sayfasında yüklenir), `src/dining.js` (yemek takımı modelleri)
+- Anasayfa ve koleksiyon görselleri `public/renders/` içindeki hazır WebP'lerdir. Ürün veya kumaş değişince: `npm run dev` açıkken `node scripts/render.cjs`
+- Tasarım kuralları ve renkler: `DESIGN.md`
 - Test sayfası: `/lab/dining-test.html`
