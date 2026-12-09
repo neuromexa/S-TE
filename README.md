@@ -17,3 +17,25 @@ Dosyayı sitenize yükleyip bir iframe ile gömebilirsiniz:
 
 Model adları ve ölçüler (4/6/8 kişilik: 140×80, 180×90, 220×100 cm, yükseklik 76 cm) örnek değerlerdir;
 `MODELS` ve `SIZES` dizilerinden güncellenebilir.
+
+## Expo sitesi — geliştirme ve yayın
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # dist/
+```
+
+**Vercel:** depoyu Vercel'e bağlayın (Framework: Vite, ayarlar `vercel.json` içinde).
+Teklif formunun e-posta göndermesi için Project → Settings → Environment Variables:
+
+| Değişken | Açıklama |
+|---|---|
+| `RESEND_API_KEY` | resend.com API anahtarı |
+| `CONTACT_TO` | Taleplerin gideceği adres(ler), virgülle |
+| `CONTACT_FROM` | Gönderen, ör. `Expo <teklif@alanadiniz.com>` (Resend'de doğrulanmış alan adı) |
+
+Anahtar girilmezse form, ziyaretçinin e-posta uygulamasını hazır mesajla açar (`CONTACT_TO` tanımlıysa).
+
+- Yemek takımı 3B modelleri: `src/dining.js` (prosedürel three.js, ek dosya yok)
+- Test sayfası: `/lab/dining-test.html`

@@ -15,8 +15,9 @@ import { GLTFLoader as no } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder as Vd } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment as Bs } from "three/addons/environments/RoomEnvironment.js";
 import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
+import { createDining, procFabric, TOPS as DT, METALS as DM, SIZES as DS, SETS as DSET } from "./dining.js";
 
-  var Fr = ["tr", "en", "fr", "es"],
+  var Fr = ["tr", "en"],
     bo = {
       "nav.home": ["Ana sayfa", "Home", "Accueil", "Inicio"],
       "nav.f": ["Mobilya", "Furniture", "Mobilier", "Muebles"],
@@ -245,10 +246,8 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
       ],
       "q.send": ["G\xF6nder", "Send", "Envoyer", "Enviar"],
       "q.sent": [
-        "Te\u015Fekk\xFCrler. Bu bir prototip; form hen\xFCz bir yere g\xF6nderilmiyor.",
-        "Thank you. This is a prototype; the form is not sent anywhere yet.",
-        "Merci. Ceci est un prototype ; le formulaire n\u2019est pas encore envoy\xE9.",
-        "Gracias. Es un prototipo; el formulario a\xFAn no se env\xEDa.",
+        "Teşekkürler. Mesajınız bize ulaştı; en kısa sürede dönüş yapacağız.",
+        "Thank you. Your message has reached us; we will get back to you shortly.",
       ],
       "q.req": [
         "Ad ve ge\xE7erli bir e-posta girin.",
@@ -269,10 +268,8 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
         "Expo es un nombre provisional. Nombres, referencias y medidas son de ejemplo.",
       ],
       "foot.credit": [
-        "3D modeller yer tutucudur: Wayfair LLC ve Eric Chadwick, Darmstadt Graphics Group, Fran Calvente; Khronos glTF \xF6rnek varl\u0131klar\u0131, CC BY 4.0 ve CC0.",
-        "3D models are placeholders: Wayfair LLC and Eric Chadwick, Darmstadt Graphics Group, Fran Calvente; Khronos glTF sample assets, CC BY 4.0 and CC0.",
-        "Mod\xE8les 3D provisoires : Wayfair LLC et Eric Chadwick, Darmstadt Graphics Group, Fran Calvente ; Khronos glTF sample assets, CC BY 4.0 et CC0.",
-        "Modelos 3D provisionales: Wayfair LLC y Eric Chadwick, Darmstadt Graphics Group, Fran Calvente; Khronos glTF sample assets, CC BY 4.0 y CC0.",
+        "Yemek takımları katalog fotoğraflarından kodla modellenmiştir. Kanepe, sandalye ve puf modelleri yer tutucudur: Wayfair LLC ve Eric Chadwick, Darmstadt Graphics Group, Fran Calvente; Khronos glTF örnek varlıkları, CC BY 4.0 ve CC0.",
+        "Dining sets are modelled in code from the catalogue photos. Sofa, chair and pouf models are placeholders: Wayfair LLC and Eric Chadwick, Darmstadt Graphics Group, Fran Calvente; Khronos glTF sample assets, CC BY 4.0 and CC0.",
       ],
       "b.title": [
         "Odan\u0131z\u0131 kurun, kuma\u015F\u0131n\u0131 se\xE7in.",
@@ -423,9 +420,48 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
         "De la colecci\xF3n",
       ],
       w140: ["En 140 cm", "Width 140 cm", "Laize 140 cm", "Ancho 140 cm"],
+      "nav.d": ["Yemek takımları", "Dining sets"],
+      "d.title": ["Yemek takımları", "Dining sets"],
+      "d.lead": [
+        "2025 koleksiyonu. Masayı ve sandalyeleri 3D çevirin; tablayı, metal rengini, kumaşı ve kişi sayısını seçin.",
+        "The 2025 collection. Turn the table and chairs in 3D; choose the top, the metal finish, the fabric and the number of seats.",
+      ],
+      "col.d": [
+        "Masa ve sandalyeleriyle komple takımlar. Tablayı, metali ve kumaşı siz seçin.",
+        "Complete sets of table and chairs. You choose the top, the metal and the fabric.",
+      ],
+      "p.top": ["Tabla", "Table top"],
+      "p.metal": ["Metal", "Metal"],
+      "p.seats": ["Kişi sayısı", "Seats"],
+      seats: ["kişilik", "seats"],
+      "d.table": ["Masa", "Table"],
+      "d.chairs": ["sandalye", "chairs"],
+      "q.consent": [
+        "Bilgilerimin bu talebi yanıtlamak için kullanılmasını kabul ediyorum.",
+        "I agree that my details are used to answer this request.",
+      ],
+      "q.consentReq": [
+        "Devam etmek için onay kutusunu işaretleyin.",
+        "Please tick the consent box to continue.",
+      ],
+      "q.sending": ["Gönderiliyor…", "Sending…"],
+      "q.fail": [
+        "Mesaj şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+        "The message could not be sent right now. Please try again shortly.",
+      ],
+      "q.mail": [
+        "E-posta programınız hazır mesajla açıldı; göndermeniz yeterli.",
+        "Your email app opened with the message ready; just press send.",
+      ],
     },
     Be = (i, e, t, n) => [i, e, t, n],
     Yt = {
+      sand: { proc: !0, hex: "#c4a283", name: Be("Kum beji kadife", "Sand velvet") },
+      blush: { proc: !0, hex: "#d6b8a8", name: Be("Pudra keten", "Blush linen") },
+      taupe: { proc: !0, hex: "#8a7f78", name: Be("Vizon kadife", "Taupe velvet") },
+      boucle: { proc: !0, boucle: !0, hex: "#ebe3d4", name: Be("Krem bukle", "Cream bouclé") },
+      sage: { proc: !0, boucle: !0, hex: "#a3a89a", name: Be("Adaçayı bukle", "Sage bouclé") },
+      noir: { proc: !0, hex: "#2b2b30", name: Be("Antrasit kadife", "Charcoal velvet") },
       champagne: {
         from: "GlamVelvetSofa",
         mat: /champagne/i,
@@ -648,6 +684,66 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
           "Sof\xE1 de piel con detalles tallados. Elige las telas de los cojines.",
         ),
       },
+      travertino: {
+        kind: "f",
+        cat: "d",
+        set: "travertino",
+        code: "EX-Y01",
+        name: "Travertino",
+        own: ["sand", "blush", "taupe", "sage"],
+        dims: "d",
+        type: Be("Yemek takımı", "Dining set"),
+        mat: Be("Travertin desenli tabla, ahşap ayak, kadife sandalye", "Travertine-look top, wood pedestals, velvet chairs"),
+        desc: Be("Travertin desenli tabla, çift ahşap ayak ve altın çubuk detayı. Sırtı kapitone, kadife döşemeli sandalyeler.", "Travertine-look top on twin wood pedestals with a gold rod detail. Velvet chairs with a button-tufted back."),
+      },
+      kafes: {
+        kind: "f",
+        cat: "d",
+        set: "kafes",
+        code: "EX-Y02",
+        name: "Kafes",
+        own: ["blush", "sand", "boucle"],
+        dims: "d",
+        type: Be("Yemek takımı", "Dining set"),
+        mat: Be("Lake tabla, metal kafes ayak, keten sandalye", "Lacquer top, metal lattice base, linen chairs"),
+        desc: Be("Kenarı altın fitilli krem lake tabla, kavisli çapraz ayak ve kafes detayı. Yüksek oval sırtlı, tutamaklı sandalyeler.", "Cream lacquer top with a gold edge on a curved cross base with lattice. Tall oval-back chairs with a small handle."),
+      },
+      nero: {
+        kind: "f",
+        cat: "d",
+        set: "nero",
+        code: "EX-Y03",
+        name: "Nero",
+        own: ["taupe", "sand", "noir"],
+        dims: "d",
+        type: Be("Yemek takımı", "Dining set"),
+        mat: Be("Mermer görünümlü tabla, yivli lake kaide, kadife sandalye", "Marble-look top, fluted lacquer plinth, velvet chairs"),
+        desc: Be("Parlak kahve mermer tabla, yivli siyah etek ve merkezi kaide. Kapitone sırtlı, ince altın ayaklı sandalyeler.", "Glossy brown marble top, fluted black apron and a central plinth. Tufted-back chairs on slim gold legs."),
+      },
+      lina: {
+        kind: "f",
+        cat: "d",
+        set: "lina",
+        code: "EX-Y04",
+        name: "Lina",
+        own: ["boucle", "sage", "sand"],
+        dims: "d",
+        type: Be("Yemek takımı", "Dining set"),
+        mat: Be("Ceviz tabla, lake panel ayak, masif ahşap sandalye", "Walnut top, lacquer panel legs, solid wood chairs"),
+        desc: Be("Açık ceviz tabla, beyaz panel ayaklar. Masif ahşap çerçeveli, bukle döşemeli sandalyeler.", "Light walnut top on white panel legs. Solid wood frame chairs upholstered in bouclé."),
+      },
+      gece: {
+        kind: "f",
+        cat: "d",
+        set: "gece",
+        code: "EX-Y05",
+        name: "Gece",
+        own: ["noir", "taupe", "navy"],
+        dims: "d",
+        type: Be("Yemek takımı", "Dining set"),
+        mat: Be("Seramik mermer tabla, metal ayak, kadife sandalye", "Ceramic marble top, metal base, velvet chairs"),
+        desc: Be("Siyah-altın damarlı mermer tabla, metal sehpa ayak. Dikey dikişli, oval sırtlı kadife sandalyeler.", "Black and gold veined marble top on a metal trestle base. Channel-stitched, round-back velvet chairs."),
+      },
       velour: {
         kind: "t",
         code: "EX-T01",
@@ -805,6 +901,7 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
   var mh = {};
   async function Mh(i) {
     if (mh[i]) return mh[i];
+    if (Yt[i].proc) return (mh[i] = procFabric(Yt[i]));
     let e = Yt[i],
       n = await (await oo(e.from)).parser.getDependencies("material");
     return (mh[i] = n.find((s) => e.mat.test(s.name)));
@@ -964,6 +1061,20 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
           o.material = await Nx(c);
         })
       );
+    }
+    if (tt[i] && tt[i].cat === "d") {
+      let d = createDining(tt[i].set);
+      t.add(d.root);
+      let setF = async (fid) => {
+          d.setFabric(fid && Yt[fid] ? await Jd(fid) : null);
+        },
+        fit = () => (t.position.set(0, 0, 0), Yd(e, t, d.fab, setF));
+      fit();
+      e.userData.opts = d.opts;
+      e.userData.setOpts = (o) => {
+        d.setOpts(o) && fit();
+      };
+      return e;
     }
     let n = i === "pouf" ? { model: "SpecularSilkPouf", fab: /silk/i } : tt[i],
       r = (await oo(n.model)).scene.clone(!0);
@@ -2148,6 +2259,18 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
     Wx = (i) => (i.dims === "w140" ? ne("w140") : i.dims),
     Ti = (i) => (i === "orig" ? ne("p.orig") : bn(Yt[i].name)),
     Dr = (i) => Object.keys(tt).filter((e) => tt[e].kind === i),
+    Dl = (c) =>
+      Object.keys(tt).filter((k) =>
+        c === "d" ? tt[k].cat === "d" : tt[k].kind === c && !tt[k].cat,
+      ),
+    seatTxt = (n) => n + " " + ne("seats"),
+    dimTxt = (n) =>
+      `${ne("d.table")} ${DS[n][0]} × ${DS[n][1]} × 76 cm · ${n} ${ne("d.chairs")}`,
+    okTxt = (k) => {
+      if (!k) return "";
+      let [a, b, c] = k.split("|");
+      return `, ${bn(DT[a].n)}, ${bn(DM[b].n)}, ${seatTxt(+c)}`;
+    },
     Ht = Un.get("expo-list3", []),
     zs = {},
     fo = {},
@@ -2200,14 +2323,21 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
       `<button class="swb${e ? " on" : ""}" data-f="${i}" data-sw="${i}" style="background-color:${i === "orig" ? "#e9e2d6" : Yt[i].hex};${fo[i] ? `background-image:url(${fo[i]})` : ""}" title="${Z(Ti(i))}" aria-label="${Z(Ti(i))}"></button>`,
     uf = (i = "") => `<form id="form" class="form" novalidate>
   <label><span>${Z(ne("q.name"))}</span><input id="fName" autocomplete="name" required></label>
-  <label><span>${Z(ne("q.company"))}</span><input autocomplete="organization"></label>
+  <label><span>${Z(ne("q.company"))}</span><input id="fCo" autocomplete="organization"></label>
   <label><span>${Z(ne("q.email"))}</span><input id="fMail" type="email" autocomplete="email" required></label>
-  <label><span>${Z(ne("q.country"))}</span><input autocomplete="country-name"></label>
+  <label><span>${Z(ne("q.country"))}</span><input id="fCountry" autocomplete="country-name"></label>
   <label class="full"><span>${Z(ne("q.msg"))}</span><textarea id="fMsg">${Z(i)}</textarea></label>
+  <label class="full chk"><input type="checkbox" id="fOk"><span>${Z(ne("q.consent"))}</span></label>
+  <input class="hp" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="full"><button class="btn dark" type="submit">${Z(ne("q.send"))}</button></div><p class="msg full" id="fOut" role="status"></p></form>`,
     wi = je("#view"),
     Th = new lo(),
     df = {
+      travertino: "#f4ede4",
+      kafes: "#f8ece8",
+      nero: "#ece9e7",
+      lina: "#eef1e8",
+      gece: "#e9e9f0",
       lune: "#efe9fb",
       orbit: "#fdebe2",
       saray: "#e6eefa",
@@ -2225,6 +2355,11 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
     uo = null,
     ut = new co(),
     af = [
+      { key: "travertino", pid: "travertino", fid: "sand" },
+      { key: "kafes", pid: "kafes", fid: "blush" },
+      { key: "nero", pid: "nero", fid: "taupe" },
+      { key: "lina", pid: "lina", fid: "boucle" },
+      { key: "gece", pid: "gece", fid: "noir" },
       { key: "lune", pid: "lune", fid: "champagne" },
       { key: "orbit", pid: "orbit", fid: "mango" },
       { key: "saray", pid: "saray", fid: "damask" },
@@ -2323,11 +2458,12 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
       <div class="tray" id="tray">${af.map((i, e) => `<button class="ti" data-i="${e}"><span class="ph ${i.key === "pouf" ? "t" : "f"} ok"><img data-thumb="${i.key === "pouf" ? "pouf" : i.pid}" src="${zs[i.key === "pouf" ? "pouf" : i.pid] || ""}" alt="" draggable="false"></span><b>${Z(i.key === "pouf" ? ne("pouf") : tt[i.pid].name)}</b><small>${Z(bn(tt[i.pid].type))}</small></button>`).join("")}</div></div>
   </section>
   <section class="halls">
+    <a class="hall wide" href="#yemek" style="--tint:#f4ede4"><span class="hw">${Z(ne("nav.d"))}</span><span class="hs" data-slot="travertino" data-fid="sand"></span><span class="hd">${Z(ne("col.d"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
     <a class="hall" href="#mobilya" style="--tint:#efe9fb"><span class="hw">${Z(ne("nav.f"))}</span><span class="hs" data-slot="lune" data-fid="champagne"></span><span class="hd">${Z(ne("col.f"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
     <a class="hall" href="#tekstil" style="--tint:#fbe8ee"><span class="hw">${Z(ne("nav.t"))}</span><span class="hs" data-slot="cube" data-fid="peacock"></span><span class="hd">${Z(ne("col.t"))}</span><span class="lnk">${Z(ne("col.go"))}</span></a>
   </section>
   <section class="band"><div class="wrap"><div class="hrow"><h2>${Z(ne("home.rail"))}</h2><a class="lnk" href="#mobilya">${Z(ne("feat.all"))}</a></div>
-    <div class="rail">${[...Dr("f"), "velour", "damask"].map((i) => `<a class="ri" href="${tt[i].kind === "f" ? "#urun-" : "#kumas-"}${i}" data-fly="${i}" style="--tint:${df[i]}"><span class="rs" data-slot="${ff(i)}" data-fid="${Rh(i)}"></span><b>${Z(tt[i].name)}</b><small>${Z(bn(tt[i].type))}</small></a>`).join("")}</div></div></section>
+    <div class="rail">${[...Dl("d"), ...Dl("f"), "velour", "damask"].map((i) => `<a class="ri" href="${tt[i].kind === "f" ? "#urun-" : "#kumas-"}${i}" data-fly="${i}" style="--tint:${df[i]}"><span class="rs" data-slot="${ff(i)}" data-fid="${Rh(i)}"></span><b>${Z(tt[i].name)}</b><small>${Z(bn(tt[i].type))}</small></a>`).join("")}</div></div></section>
   <section class="band" id="iletisim"><div class="wrap cgrid"><div><h2>${Z(ne("c.title"))}</h2><p class="lead">${Z(ne("c.lead"))}</p></div>${uf()}</div></section>`),
       ut.mount(je("#bvw")),
       of ||
@@ -2376,8 +2512,8 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
             t =
               e.key === "pouf"
                 ? { id: "sanjan", fid: e.fid, on: "pouf" }
-                : { id: e.pid, fid: e.fid, on: null };
-          Ht.some((n) => n.id === t.id && n.fid === t.fid && n.on === t.on) ||
+                : { id: e.pid, fid: e.fid, on: null, ok: e.opts ? [e.opts.top, e.opts.met, e.opts.seats].join("|") : "" };
+          Ht.some((n) => n.id === t.id && n.fid === t.fid && n.on === t.on && (n.ok || "") === t.ok) ||
             Ht.push({ ...t, img: zs[e.key === "pouf" ? "pouf" : e.pid] || "" });
         }
         (Un.set("expo-list3", Ht), mo(), (location.hash = "teklif"));
@@ -2443,9 +2579,9 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
   </div></article>`;
   }
   function cf(i) {
-    let e = i === "f" ? "f" : "t";
+    let e = i;
     ((wi.innerHTML = `<section class="phero"><div class="wrap"><h1 class="mega">${Z(ne(e + ".title"))}</h1><p class="lead">${Z(ne(e + ".lead"))}</p></div></section>
-   ${Dr(e).map(ev).join("")}`),
+   ${Dl(e).map(ev).join("")}`),
       Gt(".rsw").forEach((t) =>
         t.addEventListener("click", (n) => {
           let s = n.target.closest("[data-f]");
@@ -2466,13 +2602,20 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
         fid: e.orig ? "orig" : e.own[0],
         env: Ie.env || "studio",
         on: Ie.on || "cube",
+        opt: e.cat === "d" ? { top: DSET[e.set].top, met: DSET[e.set].met, seats: 6 } : null,
       });
     let n = Object.keys(Yt).filter((r) => !e.own.includes(r)),
       s = Ht.some(
-        (r) => r.id === i && r.fid === Ie.fid && (t || r.on === Ie.on),
-      );
+        (r) => r.id === i && r.fid === Ie.fid && (t || r.on === Ie.on) && (r.ok || "") === okey(),
+      ),
+      dg = e.cat === "d",
+      dHtml = dg
+        ? `<div class="grp"><h4>${Z(ne("p.top"))}<em id="dtn">${Z(bn(DT[Ie.opt.top].n))}</em></h4><div class="sws">${Object.keys(DT).map((k) => `<button class="swb${k === Ie.opt.top ? " on" : ""}" data-top="${k}" style="background:${DT[k].css}" title="${Z(bn(DT[k].n))}" aria-label="${Z(bn(DT[k].n))}"></button>`).join("")}</div></div>
+        ${e.set === "lina" ? "" : `<div class="grp"><h4>${Z(ne("p.metal"))}<em id="dmn">${Z(bn(DM[Ie.opt.met].n))}</em></h4><div class="sws">${Object.keys(DM).map((k) => `<button class="swb${k === Ie.opt.met ? " on" : ""}" data-met="${k}" style="background:${DM[k].css}" title="${Z(bn(DM[k].n))}" aria-label="${Z(bn(DM[k].n))}"></button>`).join("")}</div></div>`}
+        <div class="grp"><h4>${Z(ne("p.seats"))}</h4><div class="seg s3">${[4, 6, 8].map((k) => `<button data-seats="${k}" class="${k === Ie.opt.seats ? "on" : ""}">${Z(seatTxt(k))}</button>`).join("")}</div></div>`
+        : "";
     ((wi.innerHTML = `<section class="band pp"><div class="wrap">
-    <nav class="crumbs"><a href="${t ? "#mobilya" : "#tekstil"}">${Z(ne(t ? "nav.f" : "nav.t"))}</a><span>/</span><span>${Z(e.name)}</span></nav>
+    <nav class="crumbs"><a href="${e.cat === "d" ? "#yemek" : t ? "#mobilya" : "#tekstil"}">${Z(ne(e.cat === "d" ? "nav.d" : t ? "nav.f" : "nav.t"))}</a><span>/</span><span>${Z(e.name)}</span></nav>
     <div class="pg">
       <div class="vbox pvb${po ? " pending" : ""}"><div class="vw" id="pvw"><div class="vload" id="pload">${Z(ne("v.loading"))}</div></div>
         <div class="vt">${Yx(Ie.env)}</div>
@@ -2486,13 +2629,14 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
           <div class="sws">${e.orig ? Ir("orig", Ie.fid === "orig") : ""}${e.own.map((r) => Ir(r, r === Ie.fid)).join("")}</div>
           ${t ? `<p class="sub">${Z(ne("p.other"))}</p><div class="sws">${n.map((r) => Ir(r, r === Ie.fid)).join("")}</div>` : ""}
         </div>
-        <dl class="spec"><div><dt>${Z(ne("p.code"))}</dt><dd>${e.code}</dd></div><div><dt>${Z(ne("p.mat"))}</dt><dd>${Z(bn(e.mat))}</dd></div><div><dt>${Z(ne("p.dims"))}</dt><dd>${Z(Wx(e))}</dd></div></dl>
+        ${dHtml}
+        <dl class="spec"><div><dt>${Z(ne("p.code"))}</dt><dd>${e.code}</dd></div><div><dt>${Z(ne("p.mat"))}</dt><dd>${Z(bn(e.mat))}</dd></div><div><dt>${Z(ne("p.dims"))}</dt><dd id="ddims">${Z(dg ? dimTxt(Ie.opt.seats) : Wx(e))}</dd></div></dl>
         <button class="btn dark wide${s ? " ok" : ""}" id="add">${Z(ne(s ? "p.added" : "p.add"))}</button>
         <button class="btn wide" data-room="${i}">${Z(ne(t ? "r.room" : "r.roomT"))}</button>
         <a class="lnk" href="#teklif">${Z(ne("p.golist"))}</a>
       </aside></div>
     <div class="hrow" style="margin-top:clamp(48px,6vw,80px)"><h2>${Z(ne("p.more"))}</h2></div>
-    <div class="grid">${Dr(e.kind)
+    <div class="grid">${Dl(e.cat || e.kind)
       .filter((r) => r !== i)
       .slice(0, 4)
       .map(Kx)
@@ -2517,6 +2661,23 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
           a === "reset" && ii.reset());
       }),
       je(".panel").addEventListener("click", async (r) => {
+        let dt = r.target.closest("[data-top]"),
+          dm = r.target.closest("[data-met]"),
+          dn = r.target.closest("[data-seats]");
+        if (dt || dm || dn) {
+          let q = dt || dm || dn,
+            attr = dt ? "data-top" : dm ? "data-met" : "data-seats";
+          (dt && (Ie.opt.top = dt.dataset.top),
+            dm && (Ie.opt.met = dm.dataset.met),
+            dn && (Ie.opt.seats = +dn.dataset.seats),
+            Gt(`.panel [${attr}]`).forEach((l) => l.classList.toggle("on", l === q)),
+            (je("#dtn").textContent = bn(DT[Ie.opt.top].n)),
+            je("#dmn") && (je("#dmn").textContent = bn(DM[Ie.opt.met].n)),
+            (je("#ddims").textContent = dimTxt(Ie.opt.seats)));
+          let ob = await gf();
+          (ob.userData.setOpts({ ...Ie.opt }), dn ? ii.frame() : ii.pulse(), Ah());
+          return;
+        }
         let a = r.target.closest("[data-f]"),
           o = r.target.closest("[data-on]");
         (a &&
@@ -2544,16 +2705,20 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
   async function lf(i) {
     let e = Ie.id + Ie.on,
       t = await gf();
-    (await t.userData.setFabric(Ie.fid),
+    (t.userData.setOpts && Ie.opt && t.userData.setOpts({ ...Ie.opt }),
+      await t.userData.setFabric(Ie.fid),
       !(Ie.id + Ie.on !== e || !je("#pvw")) &&
         (je("#pload")?.remove(), (ii.obj !== t || i) && ii.show(t, !1, po)));
+  }
+  function okey() {
+    return Ie.opt ? [Ie.opt.top, Ie.opt.met, Ie.opt.seats].join("|") : "";
   }
   function Ah() {
     let i = je("#add");
     if (!i) return;
     let e = tt[Ie.id].kind === "f",
       t = Ht.some(
-        (n) => n.id === Ie.id && n.fid === Ie.fid && (e || n.on === Ie.on),
+        (n) => n.id === Ie.id && n.fid === Ie.fid && (e || n.on === Ie.on) && (n.ok || "") === okey(),
       );
     ((i.textContent = ne(t ? "p.added" : "p.add")),
       i.classList.toggle("ok", t));
@@ -2562,7 +2727,7 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
     let i = tt[Ie.id].kind === "f";
     if (
       Ht.some(
-        (n) => n.id === Ie.id && n.fid === Ie.fid && (i || n.on === Ie.on),
+        (n) => n.id === Ie.id && n.fid === Ie.fid && (i || n.on === Ie.on) && (n.ok || "") === okey(),
       )
     ) {
       location.hash = "teklif";
@@ -2571,9 +2736,11 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
     let e = "";
     try {
       let n = await Ei(i ? Ie.id : mf[Ie.on]);
-      (await n.userData.setFabric(Ie.fid), (e = wh.snap(n, 240, 180)));
+      (n.userData.setOpts && Ie.opt && n.userData.setOpts({ ...Ie.opt }),
+        await n.userData.setFabric(Ie.fid),
+        (e = wh.snap(n, 240, 180)));
     } catch {}
-    (Ht.push({ id: Ie.id, fid: Ie.fid, on: i ? null : Ie.on, img: e }),
+    (Ht.push({ id: Ie.id, fid: Ie.fid, on: i ? null : Ie.on, ok: okey(), img: e }),
       Un.set("expo-list3", Ht),
       mo(),
       Ah());
@@ -2584,7 +2751,7 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
     let i = Ht.map((t) => {
         let n = tt[t.id];
         return n
-          ? `${n.code} ${n.name} (${Ti(t.fid)}${t.on ? ", " + ne("on." + t.on) : ""}): `
+          ? `${n.code} ${n.name} (${Ti(t.fid)}${t.on ? ", " + ne("on." + t.on) : ""}${okTxt(t.ok)}): `
           : "";
       }).filter(Boolean),
       e = Un.get("expo-roomimg", "");
@@ -2594,7 +2761,7 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
         ? Ht.map((t, n) => {
             let s = tt[t.id];
             return s
-              ? `<div class="qi"><img src="${t.img && t.img.startsWith("data:image/") ? t.img : ""}" alt=""><div><b>${Z(s.name)}</b><small>${Z(bn(s.type))}, ${Z(Ti(t.fid))}${t.on ? ", " + Z(ne("on." + t.on)) : ""}</small></div><button data-rm="${n}">${Z(ne("q.remove"))}</button></div>`
+              ? `<div class="qi"><img src="${t.img && t.img.startsWith("data:image/") ? t.img : ""}" alt=""><div><b>${Z(s.name)}</b><small>${Z(bn(s.type))}, ${Z(Ti(t.fid))}${t.on ? ", " + Z(ne("on." + t.on)) : ""}${Z(okTxt(t.ok))}</small></div><button data-rm="${n}">${Z(ne("q.remove"))}</button></div>`
               : "";
           }).join("")
         : `<p class="empty">${Z(ne("q.empty"))}</p>`
@@ -2621,12 +2788,50 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
   function _f() {
     let i = je("#form");
     i &&
-      i.addEventListener("submit", (e) => {
+      i.addEventListener("submit", async (e) => {
         e.preventDefault();
-        let t =
-          je("#fName").value.trim() &&
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(je("#fMail").value.trim());
-        je("#fOut").textContent = ne(t ? "q.sent" : "q.req");
+        let o = je("#fOut"),
+          nm = je("#fName").value.trim(),
+          ml = je("#fMail").value.trim();
+        if (!nm || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ml)) {
+          o.textContent = ne("q.req");
+          return;
+        }
+        if (!je("#fOk").checked) {
+          o.textContent = ne("q.consentReq");
+          return;
+        }
+        let b = i.querySelector("button[type=submit]"),
+          body = {
+            name: nm,
+            email: ml,
+            company: je("#fCo").value.trim(),
+            country: je("#fCountry").value.trim(),
+            message: je("#fMsg").value,
+            website: je("#fHp").value,
+            lang: ji,
+          };
+        ((b.disabled = !0), (o.textContent = ne("q.sending")));
+        try {
+          let r = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            }),
+            d = await r.json().catch(() => ({}));
+          if (r.ok) ((o.textContent = ne("q.sent")), i.reset());
+          else if (d.to) {
+            let sub = encodeURIComponent("Teklif talebi / Quote request: " + nm),
+              txt = encodeURIComponent(
+                `${body.message}\n\n${nm}\n${body.company}\n${body.country}\n${ml}`,
+              );
+            ((location.href = `mailto:${d.to}?subject=${sub}&body=${txt}`),
+              (o.textContent = ne("q.mail")));
+          } else o.textContent = ne("q.fail");
+        } catch {
+          o.textContent = ne("q.fail");
+        }
+        b.disabled = !1;
       });
   }
   function mo() {
@@ -2639,6 +2844,8 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
       s = "home";
     t === "mobilya"
       ? (s = "f")
+      : t === "yemek"
+        ? (s = "d")
       : t === "tekstil"
         ? (s = "t")
         : t === "teklif"
@@ -2651,6 +2858,8 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
         ? Qx()
         : s === "f"
           ? cf("f")
+          : s === "d"
+            ? cf("d")
           : s === "t"
             ? cf("t")
             : s === "quote"
@@ -2667,7 +2876,7 @@ import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
       a.classList.toggle(
         "on",
         a.dataset.r ===
-          (s.startsWith("p:") ? (tt[n].kind === "f" ? "f" : "t") : s),
+          (s.startsWith("p:") ? tt[n].cat || (tt[n].kind === "f" ? "f" : "t") : s),
       ),
     ),
       t === "iletisim"

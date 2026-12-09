@@ -249,3 +249,14 @@ canvas.slots{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-e
 .ri{scroll-snap-align:start;text-decoration:none;display:grid;gap:4px}
 .rs{display:block;height:300px;border-radius:28px;background:var(--tint);margin-bottom:10px}
 .ri b{font-size:22px;font-weight:600;letter-spacing:-.02em}.ri small{color:var(--mute);font-size:14px}
+
+/* ---------- v6: yemek takımları, form onayı ---------- */
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hall.wide{grid-column:1/-1;min-height:min(80svh,760px)}
+.hall.wide .hs{min-height:420px}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.form .chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0;accent-color:var(--ink)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.6;cursor:progress}
+.nav a{white-space:nowrap}
+@media(max-width:900px){.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{margin:0 14px 0 0}}
