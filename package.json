@@ -11,8 +11,8 @@
     "render:rooms": "node scripts/render-rooms.cjs"
   },
   "dependencies": {
-    "@fontsource/instrument-sans": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/onest": "^5.3.2",
+    "@fontsource/tilt-warp": "^5.3.1",
     "three": "0.170.0"
   },
   "devDependencies": {

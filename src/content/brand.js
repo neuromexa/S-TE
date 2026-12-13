@@ -5,7 +5,7 @@ export const BRAND = {
   name: "Expo",
   // shown in the browser tab: "<page> — <name>"
   tagline: ["Toptan mobilya", "Wholesale furniture"],
-  logo: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="11" width="22" height="9" rx="4.5" fill="#1f4a3a"/><rect x="5" y="6" width="18" height="8" rx="4" fill="#c2562b"/><rect x="6" y="20" width="2.5" height="4" rx="1" fill="#18201c"/><rect x="19.5" y="20" width="2.5" height="4" rx="1" fill="#18201c"/></svg>`,
+  logo: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="11" width="22" height="9" rx="4.5" fill="#0f6b5e"/><rect x="5" y="6" width="18" height="8" rx="4" fill="#ff5b1f"/><rect x="6" y="20" width="2.5" height="4" rx="1" fill="#2a1810"/><rect x="19.5" y="20" width="2.5" height="4" rx="1" fill="#2a1810"/></svg>`,
 
   company: "[Şirket unvanı]",
   phone: "+90 000 000 00 00",

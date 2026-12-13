@@ -12,33 +12,41 @@ import { BRAND } from "../content/brand.js";
 const FEATURED = ["nero", "lune", "kafes", "travertino", "orbit", "gece", "saray", "lina"];
 const CAT_IMG = { "yemek-takimlari": ["nero", "taupe"], oturma: ["lune", "champagne"] };
 
+const MQ = ["env.restaurant", "env.cafe", "env.lobby", "home.mqHome", "home.mqWholesale"];
+// "*word*" in a heading becomes a mustard highlight
+const hl = (s) => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+
 const roomUrl = (r) => `/oda?mekan=${ROOM_SLUG[r]}`;
 
 export function homePage({ view }) {
   const feat = FEATURED.filter((id) => PRODUCTS[id]);
   view.innerHTML = `
   <section class="hero">
-    <div class="wrap hgrid">
-      <div class="htxt">
-        <p class="eyebrow">${esc(t("home.eye"))}</p>
-        <h1>${esc(t("home.title"))}</h1>
-        <p class="lead">${esc(t("home.lead"))}</p>
-        <div class="row">
-          <a class="btn accent lg" href="/mobilya">${esc(t("home.cta1"))} ${icon("arrow")}</a>
-          <a class="btn lg ghost" href="/oda">${icon("room")}${esc(t("home.cta2"))}</a>
+    <div class="wrap">
+      <div class="hblock">
+        <div class="htxt">
+          <p class="eyebrow">${esc(t("home.eye"))}</p>
+          <h1>${hl(t("home.title"))}</h1>
+          <p class="lead">${esc(t("home.lead"))}</p>
+          <div class="row">
+            <a class="btn accent lg" href="/mobilya">${esc(t("home.cta1"))} ${icon("arrow")}</a>
+            <a class="btn lg light" href="/oda">${icon("room")}${esc(t("home.cta2"))}</a>
+          </div>
+          <ul class="feats">
+            <li>${icon("cube")}${esc(t("home.f1"))}</li>
+            <li>${icon("swatch")}${esc(t("home.f2"))}</li>
+            <li>${icon("list")}${esc(t("home.f3"))}</li>
+          </ul>
         </div>
-        <ul class="feats">
-          <li>${icon("cube")}${esc(t("home.f1"))}</li>
-          <li>${icon("swatch")}${esc(t("home.f2"))}</li>
-          <li>${icon("list")}${esc(t("home.f3"))}</li>
-        </ul>
-      </div>
-      <div class="hart">
-        <a class="hmain" href="${productUrl("nero")}"><img src="${img("nero", "taupe")}" alt="${esc(PRODUCTS.nero.name)}" width="1100" height="825" fetchpriority="high" decoding="async"></a>
-        <a class="hfloat" href="${productUrl("lune")}"><img src="${img("lune", "champagne", true)}" alt="" width="360" height="270" decoding="async"><span><b>${esc(PRODUCTS.lune.name)}</b><small>${esc(pick(PRODUCTS.lune.type))}</small></span></a>
-        <div class="hswatch" aria-hidden="true">${["sand", "taupe", "sage", "blush", "navy"].map((f) => `<i class="sw-${f}"></i>`).join("")}</div>
+        <div class="hart">
+          <span class="blob" aria-hidden="true"></span>
+          <a class="hmain" href="${productUrl("nero")}"><img src="${img("nero", "taupe")}" alt="${esc(PRODUCTS.nero.name)}" width="1100" height="825" fetchpriority="high" decoding="async"></a>
+          <span class="sticker" aria-hidden="true">${esc(t("home.sticker")).replace("\n", "<br>")}</span>
+          <a class="hfloat" href="${productUrl("lune")}"><img src="${img("lune", "champagne", true)}" alt="" width="360" height="270" decoding="async"><span><b>${esc(PRODUCTS.lune.name)}</b><small>${esc(pick(PRODUCTS.lune.type))}</small></span></a>
+        </div>
       </div>
     </div>
+    <div class="marquee" aria-hidden="true"><div class="mtrack">${Array(4).fill(MQ.map((k) => `<span>${esc(t(k))}</span>`).join("")).join("")}</div></div>
   </section>
 
   <section class="band">
@@ -92,7 +100,7 @@ export function homePage({ view }) {
   <section class="ctaband">
     <div class="wrap cgrid">
       <div><h2>${esc(t("home.ctaTitle"))}</h2><p>${esc(t("home.ctaLead"))}</p></div>
-      <div class="row"><a class="btn light lg" href="/iletisim">${icon("mail")}${esc(t("home.ctaBtn"))}</a><a class="btn outline-light lg" href="/teklif">${icon("list")}${esc(t("nav.quote"))}</a></div>
+      <div class="row"><a class="btn primary lg" href="/iletisim">${icon("mail")}${esc(t("home.ctaBtn"))}</a><a class="btn lg" href="/teklif">${icon("list")}${esc(t("nav.quote"))}</a></div>
     </div>
   </section>`;
   return { title: "", desc: t("foot.lead"), image: img("nero", "taupe"), full: `${BRAND.name} — ${pick(BRAND.tagline)}` };

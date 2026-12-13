@@ -1,60 +1,60 @@
-# Expo — tasarım sistemi
+# Expo — tasarım sistemi (retro restoran)
 
 Expo, restoran, kafe, otel ve konut projelerine **toptan** masa, sandalye ve oturma
-grupları satar. Site bir katalog ve teklif aracıdır: ürün öne çıkar, arayüz onu taşır.
-His: **güvenilir, malzeme odaklı, canlı ama sakin**. Sayfa açık (krem) kalır;
-yapıyı derin zümrüt, eylemi canlı terrakota taşır.
-
-> Marka adı ve logo geçicidir (`src/content/brand.js`). Logo gelince renkler bu tabloya göre kontrol edilmeli.
+grupları satar. His: **açık, cesur, el yapımı**. Krem kâğıt zemin, petrol yeşili bir blok,
+aksiyon için sıcak turuncu, pembe ve hardal renk blokları. Bir yazılım paneli değil,
+eski bir restoran menüsü ya da baskı afiş gibi. Tüm değerler `src/css/site.css` içindeki
+`:root` değişkenlerindedir; sayfalar ham hex değil, isimleri kullanır.
 
 ## Renk
 
-| Token | Değer | Rol |
+| Token | Değer | Görev |
 |---|---|---|
-| `--bg` | `#fbf8f3` | Sayfa zemini (krem) |
-| `--paper` | `#fffdf9` | Kart, form, açılır menü zemini |
-| `--surface` | `#f1eae0` | Yumuşak bantlar, başlık geçişleri, 3B zemini |
-| `--stone` | `#e8dfd2` | Görsel arka planları |
-| `--line` / `--line-strong` | `#e4dacb` / `#cfc2af` | Kenarlık / input kenarı |
-| `--ink` | `#18201c` | Ana metin, altbilgi zemini |
-| `--mute` | `#5b635d` | İkincil metin (krem üstünde 5.9:1) |
-| `--primary` | `#1f4a3a` | **Yapı rengi**: koyu bantlar, seçili durum, teklif butonu, linkler (krem üstünde 9.4:1) |
-| `--primary-tint` | `#dce8e1` | Seçili nav/çip zemini |
-| `--accent` | `#c2562b` | **Eylem rengi**: birincil buton dolgusu (beyaz metin 4.5:1), CTA bandı, ikon vurgusu |
-| `--accent-ink` | `#b44d24` | Krem üstünde terrakota metin (eyebrow, etiket; 4.9:1) |
-| `--accent-on-dark` | `#f0a27c` | Yeşil/koyu zemin üstünde terrakota metin (4.8:1) |
-| `--ok` / `--err` | `#2f6b4a` / `#b03a2e` | Başarı / hata |
+| `--bg` | `#fff4e2` krem | Sayfa zemini |
+| `--paper` | `#fffaf1` | Form alanları, krem üstü kartlar |
+| `--surface` | `#ffe9cc` | Yumuşak bölüm bantları |
+| `--ink` | `#2a1810` kakao | Metin, kenarlıklar, ofset gölgeler, aktif menü, footer |
+| `--mute` | `#6b5547` | İkincil metin (kremde 6.4:1) |
+| `--primary` | `#0f6b5e` petrol | Hero bloğu, oda bandı, iletişim paneli, teklif butonu |
+| `--accent` | `#ff5b1f` turuncu | Ana butonlar, kayan şerit, CTA bandı. **Üstündeki yazı her zaman kakao** (beyaz 3.1:1 ile geçmez) |
+| `--accent-ink` | `#c23e0c` | Krem üstünde turuncu metin (4.8:1) |
+| `--pink` | `#ffb4c8` | Renk bloğu, etiketler (eyebrow), daireler |
+| `--mustard` | `#f4b400` | Renk bloğu, rozet, başlıktaki vurgu kelimesi, footer başlıkları |
+| `--peach` | `#ffe0c2` | Renk bloğu |
+| `--mint` | `#cfe6df` | Renk bloğu, açık SSS |
 
-Kurallar:
-- Sayfa başına **bir** terrakota birincil buton grubu; diğerleri hayalet (ghost) ya da link.
-- Koyu yeşil bant (`.band.dark`) bölüm vurgusu içindir, ardışık iki koyu bant olmaz.
-- Terrakota metin her zaman `--accent-ink` (krem) veya `--accent-on-dark` (koyu) ile yazılır; `--accent` metin rengi değildir.
-- Altın (ürün metali) yalnız 3B sahnede; arayüz rengi değildir.
+Kurallar: ürün, kategori, adım ve blog kartları `nth-child` ile pembe → hardal → şeftali →
+nane sırasıyla döner. Petrol üstünde hardal metin yalnızca büyük başlıklarda (3.5:1).
+Gradyan yok.
 
-## Tipografi
+## Yazı
 
-- **Başlık:** Instrument Serif 400 (h1, h2, kategori ve mekân adları).
-- **Gövde ve arayüz:** Instrument Sans 400/500/600/700.
-- Yazı tipleri siteyle birlikte sunulur (`@fontsource`), Google'a istek gitmez.
-- Ölçek: 13 (eyebrow, büyük harf, +0.09em) · 16 (gövde) · 17–19 (lead) · 21 (h3) · 32–46 (h2) · 42–72 (h1).
+- **Tilt Warp** (yalnız 400): h1–h3, kart başlıkları, logo, kayan şerit, rozet, büyük sayılar.
+- **Onest** 400/500/600/700: geri kalan her şey. Gövde 16px, giriş metni 17–19px.
+- Ölçek: h1 `clamp(44px,6vw,88px)`, h2 `clamp(32px,3.6vw,52px)`, h3 22px, kart başlığı 26px.
+- Başlık metnindeki `*kelime*` hardal vurguya (`<span class="hl">`) dönüşür (hero'da).
+- İki font da `@fontsource` ile sitede barınır; Türkçe karakterler (latin-ext) dahildir.
 
-## Boşluk ve şekil
+## Biçim ve derinlik
 
-- Bölüm dikey boşluğu `clamp(56px,7vw,104px)`; içerik genişliği 1280px, yan boşluk `max(4vw,18px)`.
-- Yarıçap: 12 (input) · 20 (kart) · 26–32 (görsel, iletişim kartı) · 999 (buton, çip).
-- Gölge: `--shadow` (öne çıkan kart, açılır menü), `--shadow-s` (yüzen kontroller).
+- Köşe: kartlarda `--r` 28px; büyük bloklarda 40–48px; buton, çip ve alanlar hap (pill) biçiminde.
+- Kenarlık: etkileşimli kart ve panellerde 2px kakao.
+- Tek önemli gölge: sert ofset `--pop` (`4px 4px 0 kakao`). Üzerine gelince kart
+  `translate(-3px,-3px)` kalkar ve gölge 6px olur. Kartlarda yumuşak bulanık gölge yok.
 
 ## Bileşenler
 
-- **Header:** solda logo, ortada menü (Mobilya açılır alt menüsü), sağda dil + teklif listesi. 1040px altında hamburger ve tam ekran menü.
-- **Butonlar:** `.btn.accent` (terrakota), `.btn.ghost`, `.btn.primary` (yeşil), koyu zeminde `.btn.light` / `.btn.outline-light`.
-- **Ürün kartı:** kâğıt zemin, kenarlık, üstte kategori (eyebrow), renk noktaları.
-- **Çipler:** kategori ve mekân seçimleri; seçili çip yeşil dolgu.
-- **Altbilgi:** `--ink` zemin, 5 sütun (marka, ürünler, kurumsal, yasal, iletişim).
-- **Yasal sayfalar:** solda sabit yasal menü, üstte taslak uyarısı (`.notice`).
+- **Butonlar**: `.btn.accent` turuncu + kakao yazı + ofset gölge (ana aksiyon); `.btn.primary`
+  petrol; `.btn.light` koyu blok üstünde krem; `.btn` kakao çerçeve. En az 50px yükseklik.
+- **Üst menü**: küçük harf turuncu "expo" logosu, ortada menü, aktif öğe kakao hap,
+  hardal aktifli TR/EN, turuncu sayaçlı petrol teklif butonu.
+- **Hero**: petrol yuvarlak blok, ürünün arkasında pembe daire, eğik hardal rozet,
+  yüzen krem ürün kartı. Altında eğik turuncu kayan şerit (azaltılmış harekette durur).
+- **Eyebrow**: pembe hap, büyük harf 13px kalın.
+- **Footer**: kakao zemin, hardal Tilt Warp başlıklar, pembe ikonlar.
+- **Sayfa başlıkları**: sağ üst köşede bir pembe ve bir hardal daire.
 
 ## Görsel
 
-- Ürün görselleri kendi 3B modellerimizden üretilmiş renderlardır (`public/renders`).
-- Mekân görselleri (`room-*.webp`) oda tasarlayıcıdaki dört mekândan üretilir.
-- İkonlar: tek set, 1.75px çizgi, yuvarlak uç (`src/core/dom.js`). Emoji yok.
+Ürün render'ları şeffaf zeminle renk bloklarının üstünde; oda render'ları krem başlık
+kartıyla. İkonlar: `src/core/dom.js` içindeki çizgi seti. Emoji ve stok fotoğraf yok.

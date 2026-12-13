@@ -41,7 +41,10 @@ const S = {
 
   // home
   "home.eye": ["Toptan mobilya · Restoran, kafe, otel, konut", "Wholesale furniture · Restaurants, cafés, hotels, homes"],
-  "home.title": ["Mekânınıza değer katan masa ve sandalyeler, toptan.", "Tables and chairs that lift your space, wholesale."],
+  "home.title": ["Mekânınız dolsun, *masalar* taşsın.", "Fill the room, let the *tables* talk."],
+  "home.mqHome": ["Ev", "Home"],
+  "home.mqWholesale": ["Toptan", "Wholesale"],
+  "home.sticker": ["17 kumaş\n7 tabla", "17 fabrics\n7 tops"],
   "home.lead": ["Her ürünü 3B inceleyin; tablayı, metali ve kumaşı seçin, odanızda deneyin. Beğendiklerinizi tek bir teklif listesinde bize gönderin.", "Inspect every piece in 3D, choose the top, the metal and the fabric, and try it in your room. Send everything you like in one quote list."],
   "home.cta1": ["Mobilyaları incele", "Browse furniture"],
   "home.cta2": ["Odanı tasarla", "Design a room"],
