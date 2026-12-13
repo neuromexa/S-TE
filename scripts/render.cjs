@@ -5,7 +5,7 @@ const OUT=require('path').join(__dirname,'..','public','renders')+'/';
 const BASE=process.env.BASE||'http://127.0.0.1:5173';
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const p=await b.newPage({viewport:{width:800,height:600}});p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto(BASE+'/?render=1#iletisim');await p.waitForTimeout(4000);
+await p.goto(BASE+'/iletisim?render=1');await p.waitForTimeout(4000);
 const jobs=await p.evaluate(()=>__jobs());console.log(jobs.length,'jobs');
 const conv=async(url,q,W,H)=>p.evaluate(async([u,q,W,H])=>{const im=new Image();im.src=u;await im.decode();
 const a=document.createElement('canvas');a.width=im.width;a.height=im.height;const ax=a.getContext('2d');ax.drawImage(im,0,0);

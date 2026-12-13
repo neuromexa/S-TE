@@ -30,15 +30,23 @@ export default async function handler(req, res) {
   if (!RESEND_API_KEY || !CONTACT_TO)
     return res.status(503).json({ error: "not_configured", to: CONTACT_TO || undefined });
 
+  const TYPES = { quote: "Fiyat teklifi", sample: "Numune kumaş", dealer: "Bayilik", other: "Diğer" };
+  const type = TYPES[b.type] || TYPES.quote;
+  const row = (label, v, n = 200) => (clip(v, n).trim() ? `${label}: ${clip(v, n).trim()}` : null);
   const text = [
+    `Talep türü: ${type}`,
     `Ad soyad: ${name}`,
     `E-posta: ${email}`,
-    `Firma: ${clip(b.company, 200)}`,
-    `Ülke: ${clip(b.country, 120)}`,
-    `Dil: ${clip(b.lang, 5)}`,
+    row("Telefon", b.phone, 40),
+    row("Firma", b.company),
+    row("Şehir / ülke", b.city || b.country, 120),
+    row("Tahmini adet", b.qty, 20),
+    row("Dil", b.lang, 5),
     "",
     clip(b.message, 8000),
-  ].join("\n");
+  ]
+    .filter((x) => x !== null)
+    .join("\n");
 
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -47,7 +55,7 @@ export default async function handler(req, res) {
       from: CONTACT_FROM || "Expo <onboarding@resend.dev>",
       to: CONTACT_TO.split(",").map((s) => s.trim()).filter(Boolean),
       reply_to: email,
-      subject: `Teklif talebi: ${name}`,
+      subject: `${type}: ${name}${b.company ? " (" + clip(b.company, 80) + ")" : ""}`,
       text,
     }),
   });

@@ -15,6 +15,7 @@ import { RoomEnvironment as Bs } from "three/addons/environments/RoomEnvironment
 import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
 import { createDining, procFabric } from "./dining.js";
 import { Yt, tt } from "./data.js";
+import { buildRoom } from "./rooms.js";
 
   var ph = matchMedia("(prefers-reduced-motion: reduce)").matches,
     Lx = new no().setMeshoptDecoder(Vd),
@@ -26,7 +27,7 @@ import { Yt, tt } from "./data.js";
       qd[i] ||
       (qd[i] = new Promise((e, t) =>
         Lx.load(
-          `models/${i}.${window.EXPO_EXT || "glb"}`,
+          `/models/${i}.${window.EXPO_EXT || "glb"}`,
           e,
           (n) => {
             n.total && ((vh[i] = n.loaded / n.total), yh.forEach((s) => s(i)));
@@ -200,7 +201,7 @@ import { Yt, tt } from "./data.js";
         })
       );
     }
-    if (tt[i] && tt[i].cat === "d") {
+    if (tt[i] && tt[i].set) {
       let d = createDining(tt[i].set);
       t.add(d.root);
       let setF = async (fid) => {
@@ -446,8 +447,7 @@ import { Yt, tt } from "./data.js";
       n
     );
   }
-  var ef = ["studio", "salon", "lobby", "office"];
-  function Vx(i) {
+    function Vx(i) {
     let e = new Et(),
       t = {
         bg: "#f7f4ef",
@@ -472,160 +472,7 @@ import { Yt, tt } from "./data.js";
         { g: e, ...t }
       );
     }
-    let n = t.back,
-      s = 10,
-      r = 3.3,
-      a = 8,
-      o = (c) => Lt(c, 0.95, Bx());
-    if (i === "salon") {
-      ((t.bg = "#f3f0ea"),
-        Nt(
-          e,
-          s,
-          a - n,
-          Lt("#ffffff", 0.6, Ox()),
-          [0, 0, (n + a) / 2],
-          [-Math.PI / 2, 0, 0],
-        ),
-        Nt(e, s, r, o("#e6ded2"), [0, r / 2, n], [0, 0, 0]),
-        Nt(
-          e,
-          a - n,
-          r,
-          o("#f3efe8"),
-          [-s / 2, r / 2, (n + a) / 2],
-          [0, Math.PI / 2, 0],
-        ),
-        Nt(
-          e,
-          a - n,
-          r,
-          o("#f3efe8"),
-          [s / 2, r / 2, (n + a) / 2],
-          [0, -Math.PI / 2, 0],
-        ));
-      let c = new Te(new Ls($d(3.4, 2.4, 0.3)), Lt("#ddd0bd", 1));
-      ((c.rotation.x = -Math.PI / 2),
-        c.position.set(0, 0.006, 0.3),
-        (c.receiveShadow = !0),
-        e.add(c));
-      let l = new Et();
-      (Tr(l, [0.9, 1.12, 0.04], Lt("#d9c3a2", 0.6), [0, 0, 0], !1),
-        Nt(
-          l,
-          0.8,
-          1.02,
-          Lt("#ffffff", 0.9, zx()),
-          [0, 0, 0.021],
-          [0, 0, 0],
-          !1,
-        ),
-        l.position.set(-2.4, 1.65, n + 0.03),
-        e.add(l),
-        Rr(e, 2.9, n + 0.6, 1.1),
-        Rr(e, -3.9, n + 0.7, 0.9),
-        Tr(e, [1.4, 0.5, 0.42], Lt("#f1ece4", 0.7), [-2.4, 0.25, n + 0.25]),
-        (t.key = [3, 5, 4]),
-        (t.ki = 2.8));
-    } else if (i === "lobby") {
-      t.bg = "#f4eee6";
-      let c = Lt("#ffffff", 0.22, Fx());
-      (Nt(e, s, a - n, c, [0, 0, (n + a) / 2], [-Math.PI / 2, 0, 0]),
-        Nt(e, s, r + 0.6, o("#e9dfd1"), [0, (r + 0.6) / 2, n], [0, 0, 0]),
-        Nt(
-          e,
-          a - n,
-          r + 0.6,
-          o("#f2ebe2"),
-          [-s / 2, (r + 0.6) / 2, (n + a) / 2],
-          [0, Math.PI / 2, 0],
-        ),
-        Nt(
-          e,
-          a - n,
-          r + 0.6,
-          o("#f2ebe2"),
-          [s / 2, (r + 0.6) / 2, (n + a) / 2],
-          [0, -Math.PI / 2, 0],
-        ));
-      for (let h of [-3, 0, 3]) {
-        let u = new Te(new Ls(Hx(1.9, 3), 40), Lt("#d6c7b1", 1));
-        (u.position.set(h, 0, n + 0.005), (u.receiveShadow = !0), e.add(u));
-      }
-      for (let h of [-1.5, 1.5]) {
-        let u = new Te(new Hi(0.16, 0.16, r + 0.6, 40), Lt("#fbf8f6", 0.5));
-        (u.position.set(h * 1, (r + 0.6) / 2, n + 0.25),
-          (u.castShadow = !0),
-          (u.receiveShadow = !0),
-          e.add(u));
-      }
-      let l = new Te(new za(1.9, 80), Lt("#e9e2d6", 1));
-      ((l.rotation.x = -Math.PI / 2),
-        l.position.set(0, 0.006, 0.3),
-        (l.receiveShadow = !0),
-        e.add(l),
-        Rr(e, -4.1, n + 0.7, 1.25),
-        Rr(e, 4.1, n + 0.7, 1.25),
-        (t.key = [-2.5, 6, 3]),
-        (t.ki = 2.6),
-        (t.env = 0.9));
-    } else {
-      ((t.bg = "#f1f0ec"),
-        Nt(
-          e,
-          s,
-          a - n,
-          Lt("#ffffff", 0.75, kx()),
-          [0, 0, (n + a) / 2],
-          [-Math.PI / 2, 0, 0],
-        ));
-      let c = o("#fbfbfc");
-      (Nt(e, 2.2, r, c, [-3.9, r / 2, n], [0, 0, 0]),
-        Nt(e, 2.2, r, c, [3.9, r / 2, n], [0, 0, 0]),
-        Nt(e, 5.6, 0.5, c, [0, 0.25, n], [0, 0, 0]),
-        Nt(e, 5.6, 0.5, c, [0, r - 0.25, n], [0, 0, 0]),
-        Nt(
-          e,
-          5.6,
-          r - 1,
-          new It({ color: "#e6eff9" }),
-          [0, r / 2, n - 0.3],
-          [0, 0, 0],
-          !1,
-        ));
-      let l = Lt("#f2f2f4", 0.5);
-      for (let u = 0; u <= 4; u++)
-        Tr(e, [0.06, r - 1, 0.08], l, [-2.8 + u * 1.4, r / 2, n], !1);
-      for (let u of [0.5, r / 2, r - 0.5])
-        Tr(e, [5.6, 0.06, 0.08], l, [0, u, n], !1);
-      (Nt(
-        e,
-        a - n,
-        r,
-        o("#eae7e1"),
-        [-s / 2, r / 2, (n + a) / 2],
-        [0, Math.PI / 2, 0],
-      ),
-        Nt(
-          e,
-          a - n,
-          r,
-          o("#eae7e1"),
-          [s / 2, r / 2, (n + a) / 2],
-          [0, -Math.PI / 2, 0],
-        ),
-        Tr(e, [1.8, 0.62, 0.45], Lt("#dccbb2", 0.6), [-3.6, 0.31, n + 0.6]),
-        Rr(e, 3.8, n + 0.7, 1.15));
-      let h = new Te(new Ls($d(3.2, 2.2, 0.08)), Lt("#d8d4ca", 1));
-      ((h.rotation.x = -Math.PI / 2),
-        h.position.set(0, 0.006, 0.3),
-        (h.receiveShadow = !0),
-        e.add(h),
-        (t.key = [2, 5.5, 2]),
-        (t.ki = 2.6),
-        (t.env = 0.9));
-    }
-    return ((t.az = [-0.85, 0.85]), (t.lift = 0.008), { g: e, ...t });
+    return buildRoom(i);
   }
   var tf = [],
     qi = class {
@@ -706,11 +553,12 @@ import { Yt, tt } from "./data.js";
           t = this.el.clientHeight || 1;
         (this.R.setSize(e, t, !1),
           (this.cam.aspect = e / t),
-          this.cam.updateProjectionMatrix());
+          this.cam.updateProjectionMatrix(),
+          this.invalidate());
       }
       setEnv(e, t) {
         if (this.envName === e) return;
-        ((this.envName = e), this.env && this.S.remove(this.env.g));
+        ((this.envName = e), this.env && this.S.remove(this.env.g), this.invalidate(6));
         let n = (this.env = this.envs[e] || (this.envs[e] = Vx(e)));
         (this.S.add(n.g),
           this.o.transparent || (this.S.background = new Ee(n.bg)),
@@ -733,10 +581,17 @@ import { Yt, tt } from "./data.js";
               }))
             : n.pod && n.pod.scale.set(1, 1, 1));
       }
+      live() {
+        return !1;
+      }
+      invalidate(n = 3) {
+        this.dirty = Math.max(this.dirty || 0, n);
+      }
       anim(e, t, n) {
         this.anims.push({ t: 0, dur: ph ? 0.001 : e, fn: t, done: n });
       }
       show(e, t, n) {
+        this.invalidate(4);
         let s = this.obj;
         if (((this.obj = e), n)) {
           (s && s !== e && this.holder.remove(s),
@@ -782,6 +637,7 @@ import { Yt, tt } from "./data.js";
       frame(e, t) {
         let n = this.obj;
         if (!n) return;
+        this.invalidate();
         let s = n.userData,
           r = this.env ? this.env.lift : 0,
           a = qt.degToRad(this.cam.fov),
@@ -850,12 +706,10 @@ import { Yt, tt } from "./data.js";
             this.ctl.target.lerpVectors(t.c0, t.c1, n),
             t.t >= 1 && (this.fly = null));
         }
-        (this.extraRot !== void 0 &&
-          this.obj &&
-          (this.holder.rotation.y +=
-            (this.extraRot - this.holder.rotation.y) * 0.08),
-          this.ctl.update(),
-          this.R.render(this.S, this.cam));
+        let moved = this.ctl.update();
+        // draw only while something changes: camera, animations, or an explicit invalidate()
+        (moved || this.anims.length || this.fly || this.dirty > 0 || this.live()) &&
+          (this.R.render(this.S, this.cam), (this.dirty = Math.max(0, (this.dirty || 0) - 1)));
       }
       snap(e, t = 560, n = 420) {
         (this.R.setSize(t, n, !1),
@@ -898,7 +752,7 @@ import { Yt, tt } from "./data.js";
         let e = (this.ring = new Te(
           new Ha(0.92, 1, 64),
           new It({
-            color: 7035858,
+            color: 0xc2562b,
             transparent: !0,
             opacity: 0.85,
             depthWrite: !1,
@@ -930,6 +784,7 @@ import { Yt, tt } from "./data.js";
               moved: !1,
             }),
               (this.ctl.enabled = !1),
+              (this.dragging = !0),
               t.setPointerCapture(a.pointerId));
           }
         }),
@@ -938,8 +793,8 @@ import { Yt, tt } from "./data.js";
               let o = this.floorAt(a.clientX, a.clientY);
               if (!o) return;
               ((s.moved = !0),
-                (s.o.position.x = qt.clamp(o.x + s.dx, -Ai.x, Ai.x)),
-                (s.o.position.z = qt.clamp(o.z + s.dz, Ai.z0, Ai.z1)));
+                (s.o.position.x = qt.clamp(o.x + s.dx, -this.zone().x, this.zone().x)),
+                (s.o.position.z = qt.clamp(o.z + s.dz, this.zone().z0, this.zone().z1)));
               return;
             }
             t.style.cursor = this.pick(a.clientX, a.clientY) ? "move" : "grab";
@@ -947,6 +802,8 @@ import { Yt, tt } from "./data.js";
         let r = (a) => {
           if (s) {
             ((this.ctl.enabled = !0),
+              (this.dragging = !1),
+              this.invalidate(),
               s.moved && this.onChange("move"),
               (s = null),
               (n = null));
@@ -962,6 +819,12 @@ import { Yt, tt } from "./data.js";
           t.addEventListener("pointercancel", r));
       }
       frame() {}
+      zone() {
+        return (this.env && this.env.zone) || Ai;
+      }
+      live() {
+        return !!this.sel || !!this.dragging;
+      }
       ndc(e, t) {
         let n = this.R.domElement.getBoundingClientRect();
         (this.v2.set(
@@ -1013,18 +876,20 @@ import { Yt, tt } from "./data.js";
       }
       async add(e, t, n, s = !0) {
         let r = await Ei(e.key);
-        (await r.userData.setFabric(e.fid),
-          Object.assign(r.userData, { key: e.key, pid: e.pid, fid: e.fid }));
+        (e.opts && r.userData.setOpts && r.userData.setOpts({ ...e.opts }),
+          await r.userData.setFabric(e.fid),
+          Object.assign(r.userData, { key: e.key, pid: e.pid, fid: e.fid, opts: e.opts || null }));
         let a = this.env ? this.env.lift : 0;
         return (
           r.position.set(
-            qt.clamp(t, -Ai.x, Ai.x),
+            qt.clamp(t, -this.zone().x, this.zone().x),
             a,
-            qt.clamp(n, Ai.z0, Ai.z1),
+            qt.clamp(n, this.zone().z0, this.zone().z1),
           ),
           (r.rotation.y = e.r || 0),
           this.holder.add(r),
           this.items.push(r),
+          this.invalidate(),
           s &&
             !Gx &&
             (r.scale.setScalar(0.7),
@@ -1057,7 +922,8 @@ import { Yt, tt } from "./data.js";
           this.onChange("remove"));
       }
       clear() {
-        ([...this.items].forEach((e) => this.holder.remove(e)),
+        (this.invalidate(),
+          [...this.items].forEach((e) => this.holder.remove(e)),
           (this.items = []),
           this.select(null));
       }
@@ -1074,6 +940,15 @@ import { Yt, tt } from "./data.js";
           () => this.onChange("rotate"),
         );
       }
+      optsSel(o) {
+        let t = this.sel;
+        t &&
+          t.userData.setOpts &&
+          ((t.userData.opts = { ...o }),
+          t.userData.setOpts({ ...o }),
+          this.anim(0.4, (n) => t.scale.setScalar(1 + Math.sin(n * Math.PI) * 0.03)),
+          this.onChange("opts"));
+      }
       async fabricSel(e) {
         let t = this.sel;
         t &&
@@ -1085,13 +960,17 @@ import { Yt, tt } from "./data.js";
           this.onChange("fabric"));
       }
       select(e) {
-        ((this.sel = e), (this.ring.visible = !!e), this.onSelect(e));
+        (this.invalidate(),
+          (this.sel = e), (this.ring.visible = !!e), this.onSelect(e));
       }
       setEnv(e, t) {
         super.setEnv(e, t);
         let n = this.env.lift;
+        let z = this.zone();
         (this.items.forEach((s) => {
-          s.position.y = n;
+          ((s.position.y = n),
+            (s.position.x = qt.clamp(s.position.x, -z.x, z.x)),
+            (s.position.z = qt.clamp(s.position.z, z.z0, z.z1)));
         }),
           (this.ctl.minPolarAngle = Math.PI * 0.2),
           (this.ctl.maxPolarAngle = Math.PI * 0.45),
@@ -1105,6 +984,7 @@ import { Yt, tt } from "./data.js";
           key: e.userData.key,
           pid: e.userData.pid,
           fid: e.userData.fid,
+          opts: e.userData.opts || null,
           x: +e.position.x.toFixed(2),
           z: +e.position.z.toFixed(2),
           r: +e.rotation.y.toFixed(3),

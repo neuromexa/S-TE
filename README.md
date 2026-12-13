@@ -1,24 +1,8 @@
-# Lumina Furniture – 3D Yemek Takımları
+# Expo — toptan mobilya sitesi
 
-`index.html`, Three.js (r170) ile çalışan tek dosyalık etkileşimli 3D showroom sayfasıdır.
-
-- Model 01 – Travertin Kapitone (katalog s.3)
-- Model 02 – Altın Kafes (katalog s.4)
-
-## Siteye ekleme
-
-Dosyayı sitenize yükleyip bir iframe ile gömebilirsiniz:
-
-```html
-<iframe src="/3d/index.html#model-01" style="width:100%;height:720px;border:0" loading="lazy"></iframe>
-```
-
-`#model-01` / `#model-02` ile sayfa doğrudan ilgili modelle açılır.
-
-Model adları ve ölçüler (4/6/8 kişilik: 140×80, 180×90, 220×100 cm, yükseklik 76 cm) örnek değerlerdir;
-`MODELS` ve `SIZES` dizilerinden güncellenebilir.
-
-## Expo sitesi — geliştirme ve yayın
+Restoran, kafe, otel ve konut projeleri için toptan masa, sandalye ve oturma grupları.
+Vite + three.js. 3B yalnızca ürün sayfasında ve oda tasarlayıcıda yüklenir; diğer sayfalar
+hazır görsellerle hızlı açılır.
 
 ```bash
 npm install
@@ -26,8 +10,42 @@ npm run dev      # http://localhost:5173
 npm run build    # dist/
 ```
 
-**Vercel:** depoyu Vercel'e bağlayın (Framework: Vite, ayarlar `vercel.json` içinde).
-Teklif formunun e-posta göndermesi için Project → Settings → Environment Variables:
+## Sayfalar
+
+| Adres | İçerik |
+|---|---|
+| `/` | Ana sayfa (kategoriler, öne çıkanlar, oda tasarlayıcı tanıtımı, nasıl çalışır, blog, teklif bandı) |
+| `/mobilya`, `/mobilya/<kategori>` | Ürün listesi (alt menüler `src/data.js` → `CATS`) |
+| `/urun/<id>` | 3B ürün sayfası: kumaş, tabla, metal, kişi sayısı, mekân |
+| `/oda?mekan=restoran\|kafe\|otel-lobisi\|ev` | Oda tasarlayıcı (bilgisayar/tablet; telefonda mekân galerisi) |
+| `/teklif` | Teklif listesi ve form |
+| `/blog`, `/blog/<yazı>` | Blog |
+| `/iletisim` | İletişim (`?talep=sample` ile numune talebi seçili açılır) |
+| `/hakkimizda`, `/kvkk`, `/gizlilik`, `/cerez-politikasi`, `/kullanim-kosullari`, `/teslimat-ve-iade` | Kurumsal ve yasal sayfalar |
+
+Temiz adresler (History API) kullanılır; sunucu bilinmeyen yolları `index.html`'e yönlendirmelidir:
+Vercel için `vercel.json`, Netlify için `public/_redirects` hazırdır.
+
+## Neyi nereden değiştiririm?
+
+- **Marka adı, logo, telefon, e-posta, adres, sosyal medya, MERSİS/KEP:** `src/content/brand.js`
+- **Yasal metinler ve Hakkımızda:** `src/content/legal.js` (taslaktır, `[köşeli parantez]` yer tutucular doldurulmalı ve hukukçuya okutulmalı)
+- **Blog yazısı ekleme:** `src/content/blog/` içine yeni bir `.md` dosyası (biçim `src/content/blog.js` başında). Türkçe metin, ardından `===EN===` ve İngilizce metin.
+- **Arayüz metinleri (TR/EN):** `src/core/i18n.js`
+- **Renkler ve tasarım kuralları:** `src/css/site.css` başı ve `DESIGN.md`
+- **Mekânlar (restoran, kafe, lobi, ev):** `src/rooms.js`; hazır düzenler `src/pages/room.js` → `PRESETS`
+
+## Ürün ekleme (ör. Meshy ile üretilen GLB)
+
+1. Modeli `public/models/<Ad>.glb` olarak koyun (mümkünse sıkıştırılmış, birkaç MB altında).
+2. `src/data.js` → `tt` içine ürün girin: `model: "<Ad>"`, `fab: /<kumaş alacak malzeme adı>/i`,
+   `cat` (`oturma` ya da `yemek-takimlari` veya yeni bir `CATS` kaydı), `code`, `name`, `own` (renkler), `dims`, `type`, `mat`, `desc`.
+3. Katalog görsellerini üretin: `npm run dev` açıkken `npm run render`.
+4. Mekân görsellerini yenilemek için: `npm run render:rooms`.
+
+## Teklif formu (Vercel)
+
+Project → Settings → Environment Variables:
 
 | Değişken | Açıklama |
 |---|---|
@@ -35,9 +53,19 @@ Teklif formunun e-posta göndermesi için Project → Settings → Environment V
 | `CONTACT_TO` | Taleplerin gideceği adres(ler), virgülle |
 | `CONTACT_FROM` | Gönderen, ör. `Expo <teklif@alanadiniz.com>` (Resend'de doğrulanmış alan adı) |
 
-Anahtar girilmezse form, ziyaretçinin e-posta uygulamasını hazır mesajla açar (`CONTACT_TO` tanımlıysa).
+Anahtar yoksa ve `CONTACT_TO` tanımlıysa form ziyaretçinin e-posta uygulamasını hazır mesajla açar.
+Netlify önizlemesinde `/api/contact` çalışmaz; form "gönderilemedi" der.
 
-- Kod yapısı: `src/data.js` (metinler, kumaşlar, ürünler), `src/main.js` (arayüz), `src/engine.js` (three.js; yalnız ürün ve oda sayfasında yüklenir), `src/dining.js` (yemek takımı modelleri)
-- Anasayfa ve koleksiyon görselleri `public/renders/` içindeki hazır WebP'lerdir. Ürün veya kumaş değişince: `npm run dev` açıkken `node scripts/render.cjs`
-- Tasarım kuralları ve renkler: `DESIGN.md`
-- Test sayfası: `/lab/dining-test.html`
+## Kod yapısı
+
+```
+src/main.js            açılış: yazı tipleri, stiller, sayfa yönlendirmeleri
+src/core/              router, dil, katalog yardımcıları, three.js'i tembel yükleme
+src/components/        header, footer, çerez bildirimi, kart ve form
+src/pages/             her sayfa ayrı modül
+src/content/           marka, blog, yasal metinler
+src/engine.js          three.js görüntüleyici ve oda tasarlayıcı
+src/rooms.js           döşenmiş mekânlar
+src/dining.js          yemek takımı modelleri
+api/contact.js         Vercel e-posta fonksiyonu
+```

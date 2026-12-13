@@ -1,64 +1,60 @@
 # Expo — tasarım sistemi
 
-Expo, otel, restoran ve bayilere **toptan** yemek masası, sandalye ve döşemelik
-kumaş satar. Site bir katalog ve teklif aracıdır: ürün öne çıkar, arayüz geri çekilir.
-His: **güvenilir, malzeme odaklı, sakin premium**. Renkler ürünlerin kendi
-malzemelerinden (traverten, mermer, ceviz, kadife) alınır; pastel/lila dönemi kapandı.
+Expo, restoran, kafe, otel ve konut projelerine **toptan** masa, sandalye ve oturma
+grupları satar. Site bir katalog ve teklif aracıdır: ürün öne çıkar, arayüz onu taşır.
+His: **güvenilir, malzeme odaklı, canlı ama sakin**. Sayfa açık (krem) kalır;
+yapıyı derin zümrüt, eylemi canlı terrakota taşır.
 
-> Not: Bu yön gerçek site örnekleriyle karşılaştırılmadan, markanın amacı ve ürün
-> malzemelerinden türetildi.
+> Marka adı ve logo geçicidir (`src/content/brand.js`). Logo gelince renkler bu tabloya göre kontrol edilmeli.
 
 ## Renk
 
 | Token | Değer | Rol |
 |---|---|---|
-| `--bg` | `#ffffff` | Sayfa zemini |
-| `--surface` | `#f7f4ef` | Bantlar, kartlar, 3B görüntüleyici zemini |
-| `--stone` | `#efe8de` | Koleksiyon/başlık zemini (traverten tonu) |
-| `--line` | `#e6dfd5` | Kenarlık, ayırıcı |
-| `--line-strong` | `#d6ccbe` | Input kenarı, kesik çizgi |
-| `--ink` | `#1d1a17` | Ana metin, koyu buton (17.3:1) |
-| `--mute` | `#6b635a` | İkincil metin (5.9:1) |
-| `--primary` | `#2e4a3f` | **Tek eylem rengi**: link, seçili durum, odak halkası, birincil buton (9.7:1) |
-| `--primary-hover` | `#243b32` | Birincil buton hover |
-| `--primary-tint` | `#e3ebe6` | Seçili nav/çip zemini |
-| `--accent` | `#a5552f` | Kil/terrakota. Yalnızca küçük vurgu: ürün kodu, etiket, rozet (5.3:1) |
-| `--ok` | `#356e49` | Başarı ("Listeye eklendi", tamamlanan adım) |
-| `--warn` | `#8a5d0f` | Uyarı |
-| `--err` | `#b03a2e` | Hata, zorunlu alan |
+| `--bg` | `#fbf8f3` | Sayfa zemini (krem) |
+| `--paper` | `#fffdf9` | Kart, form, açılır menü zemini |
+| `--surface` | `#f1eae0` | Yumuşak bantlar, başlık geçişleri, 3B zemini |
+| `--stone` | `#e8dfd2` | Görsel arka planları |
+| `--line` / `--line-strong` | `#e4dacb` / `#cfc2af` | Kenarlık / input kenarı |
+| `--ink` | `#18201c` | Ana metin, altbilgi zemini |
+| `--mute` | `#5b635d` | İkincil metin (krem üstünde 5.9:1) |
+| `--primary` | `#1f4a3a` | **Yapı rengi**: koyu bantlar, seçili durum, teklif butonu, linkler (krem üstünde 9.4:1) |
+| `--primary-tint` | `#dce8e1` | Seçili nav/çip zemini |
+| `--accent` | `#c2562b` | **Eylem rengi**: birincil buton dolgusu (beyaz metin 4.5:1), CTA bandı, ikon vurgusu |
+| `--accent-ink` | `#b44d24` | Krem üstünde terrakota metin (eyebrow, etiket; 4.9:1) |
+| `--accent-on-dark` | `#f0a27c` | Yeşil/koyu zemin üstünde terrakota metin (4.8:1) |
+| `--ok` / `--err` | `#2f6b4a` / `#b03a2e` | Başarı / hata |
 
-Kurallar: Altın (ürün metali) arayüz rengi değildir, kontrastı yetersizdir. Gradyan yalnızca
-beyazdan `--surface`'a çok yumuşak geçiş olarak. Mor/lila kullanılmaz.
-Ürün satırı zeminleri (`df` haritası) `--surface`/`--stone` ailesinden sıcak nötrlerdir.
+Kurallar:
+- Sayfa başına **bir** terrakota birincil buton grubu; diğerleri hayalet (ghost) ya da link.
+- Koyu yeşil bant (`.band.dark`) bölüm vurgusu içindir, ardışık iki koyu bant olmaz.
+- Terrakota metin her zaman `--accent-ink` (krem) veya `--accent-on-dark` (koyu) ile yazılır; `--accent` metin rengi değildir.
+- Altın (ürün metali) yalnız 3B sahnede; arayüz rengi değildir.
 
 ## Tipografi
 
-- **Başlık:** Instrument Serif 400 (h1, h2, büyük ürün adı). Malzeme/katalog hissi.
-- **Gövde ve arayüz:** Instrument Sans 400/500/600.
-- Ölçek: 14 · 16 (gövde) · 19 (lead) · 22 (h3) · 30–40 (h2) · 40–64 (h1); satır yüksekliği gövdede 1.55, başlıkta 1.05.
-- Satır uzunluğu en fazla ~64ch. Serif başlıkta harf aralığı `-0.01em`, sans başlıkta `-0.02em`.
+- **Başlık:** Instrument Serif 400 (h1, h2, kategori ve mekân adları).
+- **Gövde ve arayüz:** Instrument Sans 400/500/600/700.
+- Yazı tipleri siteyle birlikte sunulur (`@fontsource`), Google'a istek gitmez.
+- Ölçek: 13 (eyebrow, büyük harf, +0.09em) · 16 (gövde) · 17–19 (lead) · 21 (h3) · 32–46 (h2) · 42–72 (h1).
 
-## Boşluk
+## Boşluk ve şekil
 
-4 tabanlı ölçek: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 88. Bölüm dikey boşluğu `clamp(48px,6vw,88px)`.
-İçerik genişliği 1280px, yan boşluk `max(4vw,16px)`.
-
-## Şekil ve derinlik
-
-- Yarıçap: 8 (küçük kontrol) · 12 (input) · 18 (kart, `--r`) · 24 (görüntüleyici) · 999 (buton, çip).
-- Gölge: yalnız biri, `--shadow: 0 18px 40px -18px rgba(40,30,20,.28)` (sürüklenen öğe, açılır panel). Kartlar gölgesiz, kenarlıklı.
+- Bölüm dikey boşluğu `clamp(56px,7vw,104px)`; içerik genişliği 1280px, yan boşluk `max(4vw,18px)`.
+- Yarıçap: 12 (input) · 20 (kart) · 26–32 (görsel, iletişim kartı) · 999 (buton, çip).
+- Gölge: `--shadow` (öne çıkan kart, açılır menü), `--shadow-s` (yüzen kontroller).
 
 ## Bileşenler
 
-- **Butonlar:** birincil `--ink` dolgu, beyaz metin; ikincil beyaz zemin + `--ink` kenar; sessiz: altı çizili link. Hover: 1px yukarı; focus: 2px `--primary` halka; disabled: %60 opaklık.
-- **Linkler:** `--ink` metin, `--primary` alt çizgi (2px, 4px offset).
-- **Input:** 48px yükseklik, `--line-strong` kenar, focus'ta `--primary`.
-- **Nav:** sessiz metin; aktif öğe `--primary-tint` zemin + `--ink` metin.
-- **Kart / ürün satırı:** `--surface` veya `--stone` zemin, 18px köşe, gölgesiz.
-- **Seçenek çipleri ve renk örnekleri:** seçili olan `--ink` halka.
-- **Altbilgi:** `--surface` zemin, `--mute` metin.
+- **Header:** solda logo, ortada menü (Mobilya açılır alt menüsü), sağda dil + teklif listesi. 1040px altında hamburger ve tam ekran menü.
+- **Butonlar:** `.btn.accent` (terrakota), `.btn.ghost`, `.btn.primary` (yeşil), koyu zeminde `.btn.light` / `.btn.outline-light`.
+- **Ürün kartı:** kâğıt zemin, kenarlık, üstte kategori (eyebrow), renk noktaları.
+- **Çipler:** kategori ve mekân seçimleri; seçili çip yeşil dolgu.
+- **Altbilgi:** `--ink` zemin, 5 sütun (marka, ürünler, kurumsal, yasal, iletişim).
+- **Yasal sayfalar:** solda sabit yasal menü, üstte taslak uyarısı (`.notice`).
 
-## Görsel ve ikon
+## Görsel
 
-- Ürün görselleri: kendi 3B modellerimizden üretilmiş stüdyo renderları, sıcak nötr zemin, yumuşak gölge. Etkileşimli 3B yalnız ürün sayfasında.
-- İkonlar: tek set, 1.75px çizgi kalınlığında, yuvarlak uçlu çizgi ikonlar. Emoji yok.
+- Ürün görselleri kendi 3B modellerimizden üretilmiş renderlardır (`public/renders`).
+- Mekân görselleri (`room-*.webp`) oda tasarlayıcıdaki dört mekândan üretilir.
+- İkonlar: tek set, 1.75px çizgi, yuvarlak uç (`src/core/dom.js`). Emoji yok.
