@@ -2,3 +2,4 @@ node_modules/
 dist/
 .vercel/
 *.zip
+/oda-renderlari.jpg
