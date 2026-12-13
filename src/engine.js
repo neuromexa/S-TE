@@ -13,6 +13,13 @@ import { GLTFLoader as no } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder as Vd } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment as Bs } from "three/addons/environments/RoomEnvironment.js";
 import { OrbitControls as ro } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { WebGLRenderTarget, HalfFloatType } from "three";
+// Ambient occlusion (darkened corners and contact shadows) only on desktop-class devices.
+const FX_OK = matchMedia("(pointer: fine)").matches && !/[?&]nofx/.test(location.search);
 import { createDining, procFabric } from "./dining.js";
 import { Yt, tt } from "./data.js";
 import { buildRoom } from "./rooms.js";
@@ -497,10 +504,10 @@ import { buildRoom } from "./rooms.js";
           ((s.castShadow = !0),
           s.shadow.mapSize.set(2048, 2048),
           Object.assign(s.shadow.camera, {
-            left: -4,
-            right: 4,
-            top: 4,
-            bottom: -4,
+            left: -10,
+            right: 10,
+            top: 10,
+            bottom: -10,
             near: 0.5,
             far: 25,
           }),
@@ -547,6 +554,51 @@ import { buildRoom } from "./rooms.js";
           this.io.observe(e),
           this.resize());
       }
+      /** Draw one frame: in furnished rooms through the ambient-occlusion pipeline. */
+      draw() {
+        if (!(FX_OK && !this.o.offscreen && this.env && this.envName !== "studio"))
+          return this.R.render(this.S, this.cam);
+        let sz = this.R.getSize(new ie()), pr = this.R.getPixelRatio();
+        if (!this.fx) {
+          let rt = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
+          this.fx = new EffectComposer(this.R, rt);
+          this.fx.addPass(new RenderPass(this.S, this.cam));
+          this.ao = new GTAOPass(this.S, this.cam, 1, 1);
+          this.ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.6, thickness: 2, scale: 1.8, samples: 16 });
+          this.ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+          this.ao.blendIntensity = 1;
+          this.fx.addPass(this.ao);
+          this.fx.addPass(new OutputPass());
+        }
+        if (sz.x !== this.fxW || sz.y !== this.fxH || pr !== this.fxP)
+          ((this.fxW = sz.x), (this.fxH = sz.y), (this.fxP = pr), this.fx.setPixelRatio(pr), this.fx.setSize(sz.x, sz.y));
+        this.fx.render();
+      }
+      /** Reflections and soft fill light taken from the room itself (instead of a generic studio). */
+      roomEnv(n) {
+        if (!n.envTex) {
+          let tmp = new bi();
+          tmp.background = new Ee(n.bg);
+          let h = new Ns(16777215, 14275556, n.hi);
+          let k = new yi(16775923, n.ki);
+          k.position.fromArray(n.key);
+          tmp.add(h, k);
+          let par = n.g.parent;
+          par && par.remove(n.g);
+          tmp.add(n.g);
+          // the probe camera sits at the origin: move the room so it looks from eye height mid-room
+          n.g.position.set(0, -1.45, -1.0);
+          n.g.updateMatrixWorld(!0);
+          let pm = new gi(this.R);
+          n.envTex = pm.fromScene(tmp, 0.035, 0.05, 30).texture;
+          pm.dispose();
+          n.g.position.set(0, 0, 0);
+          n.g.updateMatrixWorld(!0);
+          tmp.remove(n.g);
+          par && par.add(n.g);
+        }
+        return n.envTex;
+      }
       resize() {
         if (!this.el) return;
         let e = this.el.clientWidth || 1,
@@ -560,7 +612,9 @@ import { buildRoom } from "./rooms.js";
         if (this.envName === e) return;
         ((this.envName = e), this.env && this.S.remove(this.env.g), this.invalidate(6));
         let n = (this.env = this.envs[e] || (this.envs[e] = Vx(e)));
-        (this.S.add(n.g),
+        (this.baseEnv || (this.baseEnv = this.S.environment),
+          this.S.add(n.g),
+          (this.S.environment = e !== "studio" && !this.o.offscreen ? this.roomEnv(n) : this.baseEnv),
           this.o.transparent || (this.S.background = new Ee(n.bg)),
           (this.S.environmentIntensity = n.env),
           (this.hemi.intensity = n.hi),
@@ -709,7 +763,7 @@ import { buildRoom } from "./rooms.js";
         let moved = this.ctl.update();
         // draw only while something changes: camera, animations, or an explicit invalidate()
         (moved || this.anims.length || this.fly || this.dirty > 0 || this.live()) &&
-          (this.R.render(this.S, this.cam), (this.dirty = Math.max(0, (this.dirty || 0) - 1)));
+          (this.draw(), (this.dirty = Math.max(0, (this.dirty || 0) - 1)));
       }
       snap(e, t = 560, n = 420) {
         (this.R.setSize(t, n, !1),
@@ -1014,7 +1068,7 @@ import { buildRoom } from "./rooms.js";
           this.R.setSize(e, t, !1),
           (this.cam.aspect = e / t),
           this.cam.updateProjectionMatrix(),
-          this.R.render(this.S, this.cam));
+          this.draw());
         let a = "";
         try {
           a = this.R.domElement.toDataURL("image/jpeg", 0.8);
@@ -1025,7 +1079,7 @@ import { buildRoom } from "./rooms.js";
           (this.cam.aspect = s.x / s.y),
           this.cam.updateProjectionMatrix(),
           (this.ring.visible = n),
-          this.R.render(this.S, this.cam),
+          this.draw(),
           a
         );
       }

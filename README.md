@@ -43,6 +43,24 @@ Vercel için `vercel.json`, Netlify için `public/_redirects` hazırdır.
 3. Katalog görsellerini üretin: `npm run dev` açıkken `npm run render`.
 4. Mekân görsellerini yenilemek için: `npm run render:rooms`.
 
+## Mekân görselleri (gerçekçi render)
+
+Ana sayfadaki ve telefondaki oda görselleri (`public/renders/room-*.webp`) Blender'ın
+**Cycles** motoruyla, ışığın gerçekten sektiği bir ışın izleme (path tracing) ile üretilir.
+Oda tasarlayıcıdaki sahne hazır mobilyalarıyla glTF olarak dışa aktarılır ve
+`scripts/cycles-room.py` ile render edilir.
+
+1. Bir kez: `pip install bpy` (Blender'ın Python paketi; Python 3.13 ister).
+2. `npm run dev` açıkken: `npm run render:rooms`
+   (bpy başka bir Python'daysa: `BLENDER_PY=/yol/python npm run render:rooms`).
+3. Hızlı deneme: `SAMPLES=32 ONLY=cafe npm run render:rooms`. Kamera ve ışık ayarları
+   `scripts/render-rooms.cjs` başındaki `SHOT` / `PER_ROOM` içinde.
+
+Sitedeki canlı (etkileşimli) oda ise tarayıcıda çizilir: köşe gölgesi (ambient occlusion),
+odanın kendisinden alınan yansıma haritası, kabartma dokular, yuvarlatılmış kenarlar ve
+gerçekten ışık veren lambalar kullanır. Köşe gölgesi yalnızca fare kullanan (masaüstü)
+cihazlarda açılır; `?nofx` ile kapatılabilir.
+
 ## Teklif formu (Vercel)
 
 Project → Settings → Environment Variables:

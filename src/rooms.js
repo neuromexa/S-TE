@@ -7,8 +7,9 @@
 import {
   BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, Group, InstancedMesh,
   Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, RepeatWrapping, SRGBColorSpace,
-  Shape, ShapeGeometry, SphereGeometry, TorusGeometry, LatheGeometry, Vector2,
+  Shape, ShapeGeometry, SphereGeometry, TorusGeometry, LatheGeometry, Vector2, PointLight,
 } from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const B = -2.6; // back wall
 const W = 10; // room width
@@ -20,7 +21,9 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const pickOf = (a) => a[(rnd() * a.length) | 0];
 
 const texCache = {};
-function canvasTex(key, w, h, draw, rx = 1, ry = 1) {
+// bump: relief strength for the normal map made from the texture's brightness
+// (negative = light parts sit lower, e.g. mortar and grout).
+function canvasTex(key, w, h, draw, rx = 1, ry = 1, bump = 0) {
   if (!texCache[key]) {
     const c = document.createElement("canvas");
     c.width = w;
@@ -30,6 +33,7 @@ function canvasTex(key, w, h, draw, rx = 1, ry = 1) {
     t.colorSpace = SRGBColorSpace;
     t.wrapS = t.wrapT = RepeatWrapping;
     t.anisotropy = 8;
+    t.userData = { key, bump };
     texCache[key] = t;
   }
   const t = texCache[key].clone();
@@ -37,7 +41,58 @@ function canvasTex(key, w, h, draw, rx = 1, ry = 1) {
   t.needsUpdate = true;
   return t;
 }
-const mat = (color, rough = 0.85, metal = 0, map = null) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, map });
+
+// Normal map from a canvas texture: Sobel filter over brightness.
+const nrmCache = {};
+function normalOf(tex) {
+  const { key, bump } = tex.userData;
+  if (!nrmCache[key]) {
+    const src = tex.image, w = src.width, h = src.height;
+    const d = src.getContext("2d").getImageData(0, 0, w, h).data;
+    const L = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) L[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d"), out = ctx.createImageData(w, h), o = out.data;
+    const at = (x, y) => L[((y + h) % h) * w + ((x + w) % w)];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const dx = (at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1)) * bump;
+        const dy = (at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1)) * bump;
+        const n = 1 / Math.hypot(dx, dy, 1), i = (y * w + x) * 4;
+        o[i] = (-dx * n * 0.5 + 0.5) * 255;
+        o[i + 1] = (dy * n * 0.5 + 0.5) * 255;
+        o[i + 2] = (n * 0.5 + 0.5) * 255;
+        o[i + 3] = 255;
+      }
+    ctx.putImageData(out, 0, 0);
+    const t = new CanvasTexture(c);
+    t.wrapS = t.wrapT = RepeatWrapping;
+    t.anisotropy = 8;
+    nrmCache[key] = t;
+  }
+  const t = nrmCache[key].clone();
+  t.repeat.copy(tex.repeat);
+  t.needsUpdate = true;
+  return t;
+}
+function mat(color, rough = 0.85, metal = 0, map = null) {
+  const m = new MeshStandardMaterial({ color, roughness: rough, metalness: metal, map });
+  if (map && map.userData && map.userData.bump) {
+    m.normalMap = normalOf(map);
+    // share the Vector2, so a room changing map.repeat later also retiles the relief
+    m.normalMap.repeat = map.repeat;
+  }
+  return m;
+}
+/** Warm light at a lamp, so lamps actually light the room. */
+function lamp(g, x, y, z, intensity = 3, color = "#ffcf94", dist = 7) {
+  const l = new PointLight(color, intensity, dist, 2);
+  l.position.set(x, y, z);
+  g.add(l);
+  return l;
+}
 const glow = (color, intensity = 1.6) => new MeshStandardMaterial({ color: "#000", emissive: color, emissiveIntensity: intensity });
 const BRASS = () => mat("#b8914f", 0.32, 0.85);
 const BLACKMETAL = () => mat("#1f2322", 0.45, 0.6);
@@ -50,7 +105,11 @@ function put(g, mesh, x, y, z, { cast = true, receive = true, rx = 0, ry = 0, rz
   g.add(mesh);
   return mesh;
 }
-const box = (g, w, h, d, m, x, y, z, o) => put(g, new Mesh(new BoxGeometry(w, h, d), m), x, y, z, o);
+// soft edges: real joinery is never razor sharp, and the rounded edge catches the light
+const box = (g, w, h, d, m, x, y, z, o) => {
+  const r = Math.min(0.012, Math.min(w, h, d) * 0.3);
+  return put(g, new Mesh(r > 0.002 ? new RoundedBoxGeometry(w, h, d, 2, r) : new BoxGeometry(w, h, d), m), x, y, z, o);
+};
 const cyl = (g, rt, rb, h, m, x, y, z, o = {}) => put(g, new Mesh(new CylinderGeometry(rt, rb, h, o.seg || 32, 1, !!o.open), m), x, y, z, o);
 const plane = (g, w, h, m, x, y, z, o = {}) => put(g, new Mesh(new PlaneGeometry(w, h), m), x, y, z, { cast: false, ...o });
 
@@ -71,7 +130,7 @@ const plasterTex = (base, rx = 4, ry = 2) =>
       c.arc(rnd() * w, rnd() * h, 2 + rnd() * 9, 0, 6.3);
       c.fill();
     }
-  }, rx, ry);
+  }, rx, ry, 1.6);
 
 // chevron parquet (reads as herringbone from the camera)
 const chevronTex = () =>
@@ -105,7 +164,7 @@ const chevronTex = () =>
         c.restore();
       }
     }
-  }, 5, 5);
+  }, 5, 5, 2.2);
 
 const planksTex = () =>
   canvasTex("planks", 1024, 1024, (c, w, h) => {
@@ -132,7 +191,7 @@ const planksTex = () =>
       c.fillStyle = "rgba(90,60,35,.3)";
       c.fillRect(0, y, w, 2);
     }
-  }, 4, 5);
+  }, 4, 5, 2.2);
 
 const checkerTex = () =>
   canvasTex("checker", 512, 512, (c, w, h) => {
@@ -148,7 +207,7 @@ const checkerTex = () =>
       c.beginPath(); c.moveTo(i * s, 0); c.lineTo(i * s, h); c.stroke();
       c.beginPath(); c.moveTo(0, i * s); c.lineTo(w, i * s); c.stroke();
     }
-  }, 8, 8);
+  }, 12, 12, 1.2);
 
 const marbleTex = (base = "#f2eee8", vein = "120,110,105", grid = true, key = "marble") =>
   canvasTex(key, 1024, 1024, (c, w, h) => {
@@ -188,7 +247,7 @@ const brickTex = () =>
       }
     }
     noise(c, w, h, 9000, "40,20,10", 0.12);
-  }, 3, 1.6);
+  }, 3, 1.6, -3);
 
 // green panelled wainscot
 const wainscotTex = (base) =>
@@ -209,7 +268,7 @@ const wainscotTex = (base) =>
     }
     c.fillStyle = "rgba(255,255,255,.12)";
     c.fillRect(0, 0, w, 8);
-  }, 3, 1);
+  }, 3, 1, 4);
 
 const flutedTex = (base, key) =>
   canvasTex("flute" + key, 512, 64, (c, w, h) => {
@@ -223,7 +282,7 @@ const flutedTex = (base, key) =>
       c.fillStyle = g;
       c.fillRect(x, 0, 16, h);
     }
-  }, 3, 1);
+  }, 3, 1, 3);
 
 const skyTex = (kind) =>
   canvasTex("sky" + kind, 512, 768, (c, w, h) => {
@@ -317,12 +376,14 @@ const rugTex = (base, border, motif, key) =>
         c.restore();
       }
     noise(c, w, h, 9000, "0,0,0", 0.06);
-  });
+  }, 1, 1, 1.5);
 
 // ---------- props ----------
 function shell(g, { floor, back, sides, h = 3.3, base = "#ffffff", crown = true }) {
   plane(g, W, FRONT - B, floor, 0, 0, (B + FRONT) / 2, { rx: -Math.PI / 2, receive: true });
   plane(g, W, h, back, 0, h / 2, B, { receive: true });
+  // ceiling: closes the room so light bounces back down instead of leaking to the sky
+  plane(g, W, FRONT - B, mat("#f6f1e9", 0.95), 0, h, (B + FRONT) / 2, { rx: Math.PI / 2, receive: false });
   plane(g, FRONT - B, h, sides, -W / 2, h / 2, (B + FRONT) / 2, { ry: Math.PI / 2, receive: true });
   plane(g, FRONT - B, h, sides, W / 2, h / 2, (B + FRONT) / 2, { ry: -Math.PI / 2, receive: true });
   const bm = mat(base, 0.7);
@@ -442,9 +503,11 @@ function pendantDome(g, x, z, { y = 1.9, top = 3.3, r = 0.26, color = "#1f4a3a" 
   put(g, shade, x, y - r * 0.35, z, { cast: false });
   put(g, new Mesh(new SphereGeometry(r * 0.32, 16, 10), glow("#ffd7a0", 2.2)), x, y - r * 0.42, z, { cast: false });
   put(g, new Mesh(new CircleGeometry(r * 0.96, 32), glow("#ffcf94", 0.9)), x, y - r * 0.36, z, { rx: Math.PI / 2, cast: false });
+  lamp(g, x, y - r * 0.6, z, 4.5);
 }
 
-function globeLamp(g, x, z, { y = 2.2, top = 3.3, r = 0.17 } = {}) {
+function globeLamp(g, x, z, { y = 2.2, top = 3.3, r = 0.17, light = true } = {}) {
+  if (light) lamp(g, x, y - r - 0.05, z, 3, "#ffe2b8");
   cyl(g, 0.006, 0.006, top - y - r, mat("#222"), x, (top + y + r) / 2, z, { cast: false, seg: 6 });
   cyl(g, 0.035, 0.035, 0.05, BRASS(), x, y + r, z, { cast: false });
   put(g, new Mesh(new SphereGeometry(r, 32, 20), glow("#fff0d6", 1.5)), x, y, z, { cast: false });
@@ -458,6 +521,7 @@ function sconce(g, x, y, z, ry = 0) {
   s.position.set(x, y, z);
   s.rotation.y = ry;
   g.add(s);
+  lamp(s, 0, 0.12, 0.3, 1.2, "#ffd29a", 3.5);
 }
 
 function framedArt(g, x, y, z, w, h, tex, ry = 0, frame = "#b8914f") {
@@ -596,7 +660,7 @@ function restaurant(g) {
 
   // pendant domes over the preset tables
   for (const [x, z] of [[-2.15, -0.5], [2.15, -0.5]]) pendantDome(g, x, z, { y: 2.05, color: "#1f4a3a" });
-  return { bg: "#efe3d0", key: [-2.5, 6, 3.5], ki: 2.7, hi: 1.0, env: 0.85, zone: { x: 3.0, z0: -1.4, z1: 3.2 } };
+  return { bg: "#efe3d0", key: [-2.5, 6, 3.5], ki: 3.4, hi: 0.3, env: 0.55, zone: { x: 3.0, z0: -1.4, z1: 3.2 } };
 }
 
 function cafe(g) {
@@ -655,8 +719,8 @@ function cafe(g) {
     c.set(pickOf(["#d8c09a", "#6b4a2f", "#efe6d6", "#9fb08f"]));
   }, mat("#ffffff", 0.3));
   // globe pendants
-  for (const [x, z] of [[-2.2, -0.7], [0, -0.7], [2.1, 0.2], [cx - 0.1, -1.0]]) globeLamp(g, x, z, { y: x === cx - 0.1 ? 2.25 : 2.15 });
-  return { bg: "#f0e4d4", key: [-3, 6, 3], ki: 2.8, hi: 1.05, env: 0.9, zone: { x: 3.1, z0: -1.5, z1: 3.2 } };
+  for (const [x, z] of [[-2.2, -0.7], [2.1, 0.2], [cx - 0.1, -1.0]]) globeLamp(g, x, z, { y: x === cx - 0.1 ? 2.25 : 2.15 });
+  return { bg: "#f0e4d4", key: [-3, 6, 3], ki: 3.5, hi: 0.32, env: 0.59, zone: { x: 3.1, z0: -1.5, z1: 3.2 } };
 }
 
 function lobby(g) {
@@ -717,6 +781,7 @@ function lobby(g) {
     }, glow("#ffe2b0", 2.2));
   }
   cyl(ch, 0.008, 0.008, 1.1, BRASS(), 0, 1.05, 0, { seg: 6, cast: false });
+  lamp(ch, 0, -0.1, 0, 9, "#ffe2b0", 9);
   ch.position.set(0, H - 1.6, -0.4);
   g.add(ch);
   // round rug and big plants
@@ -724,7 +789,7 @@ function lobby(g) {
   plant(g, -4.45, B + 0.55, 1.35, "palm", "#1f4a3a");
   plant(g, 4.45, B + 0.55, 1.35, "palm", "#1f4a3a");
   plant(g, 4.5, 1.6, 1.1, "tall", "#e9e1d4");
-  return { bg: "#ece2d4", key: [-2.5, 6.5, 3], ki: 2.6, hi: 1.05, env: 0.9, zone: { x: 3.4, z0: -1.6, z1: 3.2 } };
+  return { bg: "#ece2d4", key: [-2.5, 6.5, 3], ki: 3.2, hi: 0.32, env: 0.59, zone: { x: 3.4, z0: -1.6, z1: 3.2 } };
 }
 
 function home(g) {
@@ -769,6 +834,8 @@ function home(g) {
   cyl(g, 0.16, 0.18, 0.03, mat("#1f2322", 0.4), fl, 0.015, 2.2);
   cyl(g, 0.013, 0.013, 1.55, BLACKMETAL(), fl, 0.8, 2.2, { seg: 8 });
   cyl(g, 0.18, 0.24, 0.3, new MeshStandardMaterial({ color: "#efe3cf", emissive: "#ffd9a3", emissiveIntensity: 0.55, roughness: 0.9, side: DoubleSide }), fl, 1.68, 2.2, { open: true, cast: false });
+  lamp(g, fl, 1.55, 2.2, 1.6, "#ffd29a", 4);
+  lamp(g, -2.3, 1.25, B + 0.35, 1.2, "#ffd29a", 3.5);
   framedArt(g, W / 2 - 0.03, 1.8, -0.6, 1.0, 1.25, artTex(["#f1eae0", "#c2562b", "#1f4a3a", "#d9c6a5"], "h1"), -Math.PI / 2, "#2b2019");
   framedArt(g, W / 2 - 0.03, 1.95, 0.75, 0.6, 0.75, artTex(["#e8dfd2", "#1f4a3a", "#c9b79c", "#b44d24"], "h2"), -Math.PI / 2, "#2b2019");
   plant(g, -4.45, B + 0.45, 1.25, "tall", "#c2562b");
@@ -780,9 +847,10 @@ function home(g) {
   put(ring, new Mesh(new TorusGeometry(0.42, 0.03, 12, 72), glow("#ffe3b8", 1.6)), 0, 0, 0, { rx: Math.PI / 2, cast: false });
   put(ring, new Mesh(new TorusGeometry(0.42, 0.04, 12, 72, Math.PI * 2), BRASS()), 0, 0.03, 0, { rx: Math.PI / 2, cast: false });
   for (const a of [0, 2.1, 4.2]) cyl(ring, 0.004, 0.004, 1.2, mat("#222"), Math.cos(a) * 0.42, 0.62, Math.sin(a) * 0.42, { seg: 4, cast: false });
+  lamp(ring, 0, -0.15, 0, 5, "#ffe3b8");
   ring.position.set(0, 2.05, -0.3);
   g.add(ring);
-  return { bg: "#f2ebe0", key: [3, 6, 3.5], ki: 2.6, hi: 1.05, env: 0.9, zone: { x: 3.3, z0: -1.5, z1: 3.2 } };
+  return { bg: "#f2ebe0", key: [3, 6, 3.5], ki: 3.2, hi: 0.32, env: 0.59, zone: { x: 3.3, z0: -1.5, z1: 3.2 } };
 }
 
 const BUILDERS = { restaurant, cafe, lobby, home };
