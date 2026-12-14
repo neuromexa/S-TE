@@ -1,6 +1,6 @@
-# Expo — tasarım sistemi (retro restoran)
+# Neopruva — tasarım sistemi (retro restoran)
 
-Expo, restoran, kafe, otel ve konut projelerine **toptan** masa, sandalye ve oturma
+Neopruva, restoran, kafe, otel ve konut projelerine **toptan** masa, sandalye ve oturma
 grupları satar. His: **açık, cesur, el yapımı**. Krem kâğıt zemin, petrol yeşili bir blok,
 aksiyon için sıcak turuncu, pembe ve hardal renk blokları. Bir yazılım paneli değil,
 eski bir restoran menüsü ya da baskı afiş gibi. Tüm değerler `src/css/site.css` içindeki
@@ -29,7 +29,7 @@ Gradyan yok.
 
 ## Yazı
 
-- **Tilt Warp** (yalnız 400): h1–h3, kart başlıkları, logo, kayan şerit, rozet, büyük sayılar.
+- **Tilt Warp** (yalnız 400): h1–h3, kart başlıkları, kayan şerit, rozet, büyük sayılar.
 - **Onest** 400/500/600/700: geri kalan her şey. Gövde 16px, giriş metni 17–19px.
 - Ölçek: h1 `clamp(44px,6vw,88px)`, h2 `clamp(32px,3.6vw,52px)`, h3 22px, kart başlığı 26px.
 - Başlık metnindeki `*kelime*` hardal vurguya (`<span class="hl">`) dönüşür (hero'da).
@@ -46,7 +46,11 @@ Gradyan yok.
 
 - **Butonlar**: `.btn.accent` turuncu + kakao yazı + ofset gölge (ana aksiyon); `.btn.primary`
   petrol; `.btn.light` koyu blok üstünde krem; `.btn` kakao çerçeve. En az 50px yükseklik.
-- **Üst menü**: küçük harf turuncu "expo" logosu, ortada menü, aktif öğe kakao hap,
+- **Logo**: Neopruva kurumsal kimlik paketindeki çizgiye çevrilmiş yatay SVG (`public/brand/`);
+  açık zeminde renkli, koyu zeminde negatif. Renkleri değiştirilmez, efekt eklenmez, en az 120 px genişlik.
+  Sitenin paleti bilerek retro restoran olarak kaldı (kullanıcı kararı, Aralık 2026); kimliğin yeşil paleti
+  ve Archivo Black / Inter fontları sitede kullanılmıyor.
+- **Üst menü**: solda logo, ortada menü, aktif öğe kakao hap,
   hardal aktifli TR/EN, turuncu sayaçlı petrol teklif butonu.
 - **Hero**: petrol yuvarlak blok, ürünün arkasında pembe daire, eğik hardal rozet,
   yüzen krem ürün kartı. Altında eğik turuncu kayan şerit (azaltılmış harekette durur).
