@@ -59,6 +59,8 @@ afterNavigate((ctx, res) => {
   meta("og:type", res.type || "website", true);
   meta("og:url", location.origin + ctx.path, true);
   meta("og:image", location.origin + (res.image || "/og.jpg"), true);
+  const canon = document.head.querySelector('link[rel="canonical"]');
+  if (canon) canon.href = `https://${BRAND.domain}${ctx.path === "/" ? "/" : ctx.path}`;
   document.documentElement.lang = getLang();
   document.body.dataset.page = ctx.path.split("/")[1] || "home";
   markNav(ctx.path);

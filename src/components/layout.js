@@ -38,7 +38,7 @@ export function renderHeader() {
     <nav class="nav" aria-label="${esc(t("nav.main"))}">${navLinks()}</nav>
     <div class="tools">
       ${langButtons()}
-      <a class="qbtn" href="/teklif" aria-label="${esc(t("nav.quote"))}">${icon("list")}<span class="ql">${esc(t("nav.quote"))}</span><b id="count" ${n ? "" : "hidden"}>${n}</b></a>
+      <a class="qbtn" href="/teklif">${icon("list")}<span class="ql">${esc(t("nav.quote"))}</span><b id="count" ${n ? "" : "hidden"}>${n}</b></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t("nav.menu"))}">${icon("menu")}</button>
     </div>
   </div>
