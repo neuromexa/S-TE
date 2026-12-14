@@ -47,7 +47,8 @@ Gradyan yok.
 - **Butonlar**: `.btn.accent` turuncu + kakao yazı + ofset gölge (ana aksiyon); `.btn.primary`
   petrol; `.btn.light` koyu blok üstünde krem; `.btn` kakao çerçeve. En az 50px yükseklik.
 - **Logo**: Neopruva kurumsal kimlik paketindeki çizgiye çevrilmiş yatay SVG (`public/brand/`);
-  açık zeminde renkli, koyu zeminde negatif. Renkleri değiştirilmez, efekt eklenmez, en az 120 px genişlik.
+  açık zeminde renkli, koyu zeminde negatif. Sitedeki yatay logoda ikon yazının yüksekliğine
+  eşitlendi (üstü harflerin üstüyle, altı "p" kuyruğuyla hizalı; paketteki sürümde ikon daha büyüktü). Renkleri değiştirilmez, efekt eklenmez, en az 120 px genişlik.
   Sitenin paleti bilerek retro restoran olarak kaldı (kullanıcı kararı, Aralık 2026); kimliğin yeşil paleti
   ve Archivo Black / Inter fontları sitede kullanılmıyor.
 - **Üst menü**: solda logo, ortada menü, aktif öğe kakao hap,
