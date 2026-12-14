@@ -12,7 +12,8 @@ export const LEGAL = [
   ["/teslimat-ve-iade", "legal.delivery"],
 ];
 
-const logo = () => `<a class="logo" href="/" aria-label="${esc(BRAND.name)}, ${esc(t("nav.home"))}">${BRAND.logo}<span>${esc(BRAND.name)}</span></a>`;
+const logo = (dark = false) =>
+  `<a class="logo" href="/" aria-label="${esc(BRAND.name)}, ${esc(t("nav.home"))}"><img src="${dark ? BRAND.logoDark : BRAND.logo}" alt="${esc(BRAND.name)}" width="198" height="32"></a>`;
 
 function navLinks() {
   return `
@@ -93,7 +94,7 @@ export function renderFooter() {
   const tel = BRAND.phone.replace(/[^\d+]/g, "");
   $("#foot").innerHTML = `
   <div class="wrap fg">
-    <div class="fbrand">${logo()}<p>${esc(t("foot.lead"))}</p>
+    <div class="fbrand">${logo(true)}<p>${esc(t("foot.lead"))}</p>
       ${soc.length ? `<div class="soc">${soc.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k}">${icon(k === "instagram" ? "ig" : k === "linkedin" ? "in" : "yt")}</a>`).join("")}</div>` : ""}
     </div>
     <div><h3>${esc(t("foot.products"))}</h3><ul>

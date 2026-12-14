@@ -1,4 +1,4 @@
-// Expo catalogue data: fabrics, product categories and products.
+// Neopruva catalogue data: fabrics, product categories and products.
 // Text values are [Türkçe, English] pairs (older entries also carry FR/ES, unused).
 //
 // Adding a product later (e.g. a GLB exported from Meshy):

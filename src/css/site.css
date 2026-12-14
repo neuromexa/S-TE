@@ -1,4 +1,4 @@
-/* Expo — see DESIGN.md. Retro restaurant: cream page, petrol green blocks, orange action,
+/* Neopruva — see DESIGN.md. Retro restaurant: cream page, petrol green blocks, orange action,
    pink and mustard colour blocks, Tilt Warp headings with Onest text. */
 :root{color-scheme:light;
 --bg:#fff4e2;--paper:#fffaf1;--surface:#ffe9cc;--stone:#ffe0c2;--line:#f0dcc2;--line-strong:#d9bf9f;
@@ -86,9 +86,9 @@ p{margin:0}
 /* blur on a pseudo-element: a filter on .top itself would trap the fixed mobile menu inside the header */
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,244,226,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;min-height:var(--hh)}
-.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:400;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--accent);text-decoration:none;justify-self:start}
-.logo svg{width:34px;height:34px}
-.logo:hover svg{rotate:-12deg}.logo svg{transition:rotate .3s}
+/* logo: the outlined horizontal SVG from the brand package. Guide: at least 120px wide on screen, no effects */
+.logo{display:inline-flex;align-items:center;text-decoration:none;justify-self:start;padding:6px 0}
+.logo img{display:block;height:32px;width:auto}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>a,.dd>a{position:relative;display:inline-flex;align-items:center;gap:4px;padding:10px 14px;text-decoration:none;font-weight:600;font-size:15.5px;color:var(--ink);white-space:nowrap;border-radius:999px;transition:color .2s,background .2s}
 .nav>a:hover,.dd>a:hover,.dd:focus-within>a{background:var(--peach)}
@@ -128,13 +128,13 @@ p{margin:0}
  .burger{display:grid}
  .hd .langs{display:none}
 }
-@media(max-width:520px){.qbtn .ql{display:none}.qbtn{padding:0 14px}:root{--hh:66px}.logo{font-size:22px}}
+@media(max-width:520px){.qbtn .ql{display:none}.qbtn{padding:0 14px}:root{--hh:66px}.logo img{height:24px}}
 
 /* ---------- footer ---------- */
 .foot{background:var(--ink);color:#f3e3cc;padding:clamp(56px,6vw,80px) 0 28px;margin-top:0}
 .foot a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:36px 28px}
-.fbrand .logo{color:var(--accent);margin-bottom:14px;font-size:44px}
+.fbrand .logo{margin-bottom:18px}.fbrand .logo img{height:40px}
 .fbrand p{color:#cbb59c;font-size:15px;max-width:32ch}
 .foot h3{font-size:22px;color:var(--mustard);margin-bottom:14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
@@ -507,6 +507,5 @@ a.roomc:hover img{transform:scale(1.05)}
 @media(max-width:900px){.insp{top:auto;bottom:74px;max-height:56%}.bhint{display:none}}
 body.menu-open .cookie{display:none}
 .roomc.wide img{object-position:50% 62%}
-.logo span{text-transform:lowercase}
 .hero{overflow-x:clip;padding-bottom:12px}
 .cinfo .eyebrow{align-self:flex-start}

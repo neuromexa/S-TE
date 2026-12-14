@@ -1,4 +1,4 @@
-# Expo — toptan mobilya sitesi
+# Neopruva — toptan mobilya sitesi
 
 Restoran, kafe, otel ve konut projeleri için toptan masa, sandalye ve oturma grupları.
 Vite + three.js. 3B yalnızca ürün sayfasında ve oda tasarlayıcıda yüklenir; diğer sayfalar
@@ -69,7 +69,7 @@ Project → Settings → Environment Variables:
 |---|---|
 | `RESEND_API_KEY` | resend.com API anahtarı |
 | `CONTACT_TO` | Taleplerin gideceği adres(ler), virgülle |
-| `CONTACT_FROM` | Gönderen, ör. `Expo <teklif@alanadiniz.com>` (Resend'de doğrulanmış alan adı) |
+| `CONTACT_FROM` | Gönderen, ör. `Neopruva <teklif@neopruva.com>` (Resend'de doğrulanmış alan adı) |
 
 Anahtar yoksa ve `CONTACT_TO` tanımlıysa form ziyaretçinin e-posta uygulamasını hazır mesajla açar.
 Netlify önizlemesinde `/api/contact` çalışmaz; form "gönderilemedi" der.

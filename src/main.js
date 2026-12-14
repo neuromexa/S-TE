@@ -57,7 +57,7 @@ afterNavigate((ctx, res) => {
   meta("og:description", desc, true);
   meta("og:type", res.type || "website", true);
   meta("og:url", location.origin + ctx.path, true);
-  meta("og:image", location.origin + (res.image || "/renders/nero-taupe.webp"), true);
+  meta("og:image", location.origin + (res.image || "/og.jpg"), true);
   document.documentElement.lang = getLang();
   document.body.dataset.page = ctx.path.split("/")[1] || "home";
   markNav(ctx.path);

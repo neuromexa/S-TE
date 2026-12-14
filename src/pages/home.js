@@ -103,5 +103,5 @@ export function homePage({ view }) {
       <div class="row"><a class="btn primary lg" href="/iletisim">${icon("mail")}${esc(t("home.ctaBtn"))}</a><a class="btn lg" href="/teklif">${icon("list")}${esc(t("nav.quote"))}</a></div>
     </div>
   </section>`;
-  return { title: "", desc: t("foot.lead"), image: img("nero", "taupe"), full: `${BRAND.name} — ${pick(BRAND.tagline)}` };
+  return { title: "", desc: t("foot.lead"), image: "/og.jpg", full: `${BRAND.name} — ${pick(BRAND.tagline)}` };
 }
