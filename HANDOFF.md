@@ -12,7 +12,7 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 - **Teslim alışkanlığı:** Her büyük turda iki zip üretilir ve kullanıcıya gönderilir:
   - `expo-netlify-vN.zip` = `dist/` içeriği (`npm run build` sonrası)
   - `expo-site-vN.zip` = `git archive HEAD` (kaynak)
-  - Son sürüm: **v11**. Zip'ler `.gitignore`'da.
+  - Son sürüm: **v12**. Zip'ler `.gitignore`'da.
 
 ## Teknoloji
 
@@ -92,8 +92,21 @@ Kullanıcı "odalar neden her türlü yapay duruyor" dedi; A + B yapıldı:
 - 3B odaların iç renkleri (yeşil lambri vb.) bilerek eski paletle bırakıldı; ürün sayfası stüdyo zemini açık gri.
 - Gerçek PBR dokular (Poly Haven / ambientCG) bu ortamın ağ izninde kapalı; izin verilirse eklenebilir.
 - En gerçekçi seçenek: odaları Blender'da gerçek modellemek (3B tasarımcı gerekir).
-- Bekleyen kullanıcı kararları: kalıcı marka adı ve logo, şirket bilgileri (`brand.js` yer tutucuları),
-  yasal metinlerin hukukçu kontrolü, Resend ortam değişkenleri.
+- Bekleyen kullanıcı bilgileri (`src/content/brand.js`): şirket unvanı, telefon, adres, çalışma saatleri,
+  MERSİS, vergi dairesi, KEP, gerçek e-posta (şu an `info@neopruva.com` varsayıldı), alan adı (`neopruva.com`
+  varsayıldı; sitemap/canonical bunu kullanır). Boş/yer tutucu alanlar sitede **gizlenir** (`isSet`),
+  doldurulunca kendiliğinden görünür (iletişim satırları, showroom/harita bandı, yasal metin satırları).
+- Yasal metinler doldurulup taslak uyarısı kaldırıldı; yine de yayından önce hukukçu kontrolü önerilir.
+- Teklif formu: Vercel'de `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` yoksa form e-posta uygulamasına devreder.
+
+## Kalite (v12)
+
+- Hero'daki pembe → logo yeşili (`--leaf:#5cc08f`, `--primary:#2e7d5b`), vurgu sarısı `.hl` #ffc933.
+- `npm test` = `scripts/smoke.cjs` (28 sayfa × masaüstü/telefon × TR/EN: JS hatası, kırık görsel, taşma,
+  yer tutucu metin, h1) + `scripts/flows.cjs` (9 etkileşim akışı). v12'de hepsi geçti.
+- Build sonrası `scripts/sitemap.mjs` → `dist/sitemap.xml` + `robots.txt`. `index.html`'de canonical + JSON-LD.
+- `vite.config.js` ilk ekran fontlarını preload eder (CLS 0). Lighthouse ana sayfa: mobil 94/100/100/100,
+  masaüstü 100/100/100/100. Ürün sayfası mobil performans puanı 3B motoru yüzünden düşük (SwiftShader ölçümü).
 
 ## Çalışma kuralları (önceki oturumdan)
 

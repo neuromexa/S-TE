@@ -7,7 +7,8 @@ hazır görsellerle hızlı açılır.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # dist/
+npm run build    # dist/ (+ sitemap.xml, robots.txt)
+npm test         # tüm sayfaları tarar + 9 etkileşim akışını dener (Playwright)
 ```
 
 ## Sayfalar
@@ -28,8 +29,9 @@ Vercel için `vercel.json`, Netlify için `public/_redirects` hazırdır.
 
 ## Neyi nereden değiştiririm?
 
-- **Marka adı, logo, telefon, e-posta, adres, sosyal medya, MERSİS/KEP:** `src/content/brand.js`
-- **Yasal metinler ve Hakkımızda:** `src/content/legal.js` (taslaktır, `[köşeli parantez]` yer tutucular doldurulmalı ve hukukçuya okutulmalı)
+- **Marka adı, logo, telefon, e-posta, adres, sosyal medya, MERSİS/KEP, alan adı:** `src/content/brand.js`.
+  Doldurulmamış (yer tutucu) alanlar sitede gizlenir; doldurunca kendiliğinden görünür.
+- **Yasal metinler ve Hakkımızda:** `src/content/legal.js` (şirket bilgileri `brand.js`'ten gelir; yayından önce hukukçuya okutulması önerilir)
 - **Blog yazısı ekleme:** `src/content/blog/` içine yeni bir `.md` dosyası (biçim `src/content/blog.js` başında). Türkçe metin, ardından `===EN===` ve İngilizce metin.
 - **Arayüz metinleri (TR/EN):** `src/core/i18n.js`
 - **Renkler ve tasarım kuralları:** `src/css/site.css` başı ve `DESIGN.md`
