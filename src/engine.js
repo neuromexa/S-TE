@@ -23,6 +23,7 @@ const FX_OK = matchMedia("(pointer: fine)").matches && !/[?&]nofx/.test(location
 import { createDining, procFabric } from "./dining.js";
 import { Yt, tt } from "./data.js";
 import { buildRoom } from "./rooms.js";
+import { warmed } from "./core/glb-cache.js";
 
   var ph = matchMedia("(prefers-reduced-motion: reduce)").matches,
     Lx = new no().setMeshoptDecoder(Vd),
@@ -30,6 +31,13 @@ import { buildRoom } from "./rooms.js";
     vh = {},
     yh = new Set();
   function oo(i) {
+    let w = warmed(i);
+    // bytes already fetched by the page (core/glb-cache.js): parse them, else download here
+    if (w && !qd[i])
+      qd[i] = w.then(
+        (buf) => new Promise((e, t) => Lx.parse(buf, "/models/", e, t)),
+        () => (delete qd[i], oo(i)),
+      );
     return (
       qd[i] ||
       (qd[i] = new Promise((e, t) =>

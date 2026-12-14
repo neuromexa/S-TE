@@ -1,18 +1,18 @@
-# Expo — devir notu (yeni sohbet için)
+# Neopruva — devir notu (yeni sohbet için)
 
 Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığımız yerden devam edelim."
 
 ## Proje
 
-- **Ne:** "Expo" (geçici marka adı) — restoran, kafe, otel ve konut projelerine **toptan** masa,
+- **Ne:** "Neopruva" (marka adı, Aralık 2026 kurumsal kimlik paketiyle) — restoran, kafe, otel ve konut projelerine **toptan** masa,
   sandalye ve oturma grubu satan B2B site. Katalog + 3B ürün inceleme + oda tasarlayıcı + teklif listesi.
-- **Repo:** `neuromexa/S-TE`, çalışma dalı `claude/stoic-pascal-shz6v9` (son commit `a5949fc`).
+- **Repo:** `neuromexa/S-TE`, çalışma dalı `claude/sharp-wright-b7vu1l` (önceki dal: `claude/stoic-pascal-shz6v9`).
 - **Dil:** Kullanıcıyla **Türkçe** konuşulur. Site TR/EN iki dillidir.
 - **Yayın:** Vercel (asıl), Netlify (önizleme; `dist` klasörü zip'lenip yükleniyor).
 - **Teslim alışkanlığı:** Her büyük turda iki zip üretilir ve kullanıcıya gönderilir:
   - `expo-netlify-vN.zip` = `dist/` içeriği (`npm run build` sonrası)
   - `expo-site-vN.zip` = `git archive HEAD` (kaynak)
-  - Son sürüm: **v10**. Zip'ler `.gitignore`'da.
+  - Son sürüm: **v11**. Zip'ler `.gitignore`'da.
 
 ## Teknoloji
 
@@ -33,7 +33,7 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 | `src/pages/*.js` | home, catalog, product, room (oda tasarlayıcı), quote, contact, blog, legal (+ hakkımızda, 404) |
 | `src/components/layout.js` | Üst menü (ortalı, mobilde hamburger), footer, çerez bildirimi |
 | `src/components/ui.js` | Ürün kartı, `sectionHead` |
-| `src/content/brand.js` | Marka adı, logo SVG, iletişim bilgileri (hepsi yer tutucu) |
+| `src/content/brand.js` | Marka adı, slogan, logo yolları (`public/brand/`), iletişim bilgileri ([köşeli] olanlar yer tutucu) |
 | `src/content/legal.js` | KVKK, gizlilik, çerez, kullanım, teslimat-iade, hakkımızda taslakları |
 | `src/content/blog/` + `blog.js` | Markdown blog yazıları |
 | `src/data.js`, `src/dining*.js` | Ürün verisi, 3B yemek takımları, kumaşlar |
@@ -70,10 +70,25 @@ Kullanıcı "odalar neden her türlü yapay duruyor" dedi; A + B yapıldı:
   canvas dokulardan normal map, yuvarlatılmış kutular, tavan, ışık veren lambalar, düşük ambient.
 - Not: tarayıcı içi path tracer (three-gpu-pathtracer) SwiftShader'da malzemeleri karıştırdığı için bırakıldı.
 
+## Marka (v11)
+
+- Neopruva logo paketi: yatay SVG'ler `public/brand/`, favicon seti + `site.webmanifest` `public/` kökünde,
+  paylaşım görseli `public/og.jpg`. Kurumsal kimlikteki yeşil palet / Archivo Black + Inter **kullanılmıyor**:
+  kullanıcı "retro kalsın" dedi (DESIGN.md'de not var). Logo renkleri değiştirilmez, efekt eklenmez.
+- Kimlik firmayı "dış ticaret · tedarik" diye anlatıyor; site metinleri mobilya odaklı kaldı (kullanıcıya soruldu, cevap yok).
+
+## Oda sayfası hızı (v11)
+
+- Açılışta odanın Cycles fotoğrafı (`room-*.webp`) anında gösterilir, canlı oda hazır olunca kaybolur.
+- `core/three.js`: görüntüleyiciler tembel (oda sayfası ürün görüntüleyicisini kurmaz).
+- `core/glb-cache.js`: odadaki ürünlerin GLB'leri motorla paralel indirilir, motor bu baytları kullanır.
+- Masaüstünde motor boşta / link üzerine gelince önceden indirilir (`main.js`).
+- Shader'lar `compileAsync` ile derlenir.
+
 ## Açık konular / olası sonraki adımlar
 
-- Lobideki kemerli ayna render'da çok parlak (kapı boşluğu gibi görünüyor).
-- Restoran canlı sahnesinde zeminde ince yatay çizgi vardı; gölge alanı genişletildi, tekrar kontrol edilmedi.
+- Lobi aynası düzeltildi (pürüzsüz bronz ayna + render'da sadece yansımaların gördüğü ön duvar, `frontWall`).
+- Restoran zeminindeki çizgi v11'de kontrol edildi, görünmüyor.
 - 3B odaların iç renkleri (yeşil lambri vb.) bilerek eski paletle bırakıldı; ürün sayfası stüdyo zemini açık gri.
 - Gerçek PBR dokular (Poly Haven / ambientCG) bu ortamın ağ izninde kapalı; izin verilirse eklenebilir.
 - En gerçekçi seçenek: odaları Blender'da gerçek modellemek (3B tasarımcı gerekir).
@@ -84,6 +99,6 @@ Kullanıcı "odalar neden her türlü yapay duruyor" dedi; A + B yapıldı:
 
 - Commit sonuna şu satırlar eklendi:
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` ve oturum linki.
-- Sadece `claude/stoic-pascal-shz6v9` dalına push; PR açılmadı (istenmedikçe açılmaz).
+- Sadece oturumun verdiği `claude/...` dalına push; PR açılmadı (istenmedikçe açılmaz).
 - Değişiklik sonrası: masaüstü + iPhone 13 ekran görüntüsü kontrolü, `npx vite build`, commit, push, zip'ler.
 - Kullanıcının e-posta adresi gizli tutulur; siteye ya da dış servislere yazılmaz.

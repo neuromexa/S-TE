@@ -10,6 +10,7 @@ import { $ } from "./core/dom.js";
 import { t, pick, getLang, setLang } from "./core/i18n.js";
 import { route, notFound, afterNavigate, startRouter, render } from "./core/router.js";
 import { quote } from "./core/catalog.js";
+import { need3d } from "./core/three.js";
 import { renderHeader, renderFooter, markNav, closeMenu, updateCount, cookieNotice } from "./components/layout.js";
 import { BRAND } from "./content/brand.js";
 import { LEGAL_PATHS } from "./content/legal.js";
@@ -85,6 +86,16 @@ setLang(getLang());
 chrome();
 startRouter();
 cookieNotice();
+
+// Desktop: fetch the 3D engine before it is needed, so the room designer and product pages
+// open without waiting for it. Phones show photos instead of the room designer, so they skip this.
+const big = matchMedia("(min-width: 761px) and (pointer: fine)");
+const thin = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+if (big.matches && !thin) {
+  const early = () => need3d().catch(() => {});
+  document.addEventListener("pointerover", (e) => e.target.closest?.('a[href^="/oda"],a[href^="/urun/"]') && early(), { passive: true });
+  addEventListener("load", () => (window.requestIdleCallback || setTimeout)(early, { timeout: 4000 }));
+}
 
 // dev only: ?render=1 exposes the hooks scripts/render.cjs uses to re-make public/renders
 if (import.meta.env.DEV && location.search.includes("render")) import("./dev/render-hooks.js");

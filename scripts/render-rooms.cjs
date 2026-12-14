@@ -22,7 +22,8 @@ const SHOT = { pos: [0, 1.65, 5.4], tgt: [0, 0.95, -1.0], fov: 42, window: 3, ex
 const PER_ROOM = {
   restaurant: {},
   cafe: {},
-  lobby: { pos: [0, 1.75, 5.6], tgt: [0, 1.2, -1.0], fov: 46 },
+  // the mirror faces the open front of the room: give its reflection a wall to show
+  lobby: { pos: [0, 1.75, 5.6], tgt: [0, 1.2, -1.0], fov: 46, frontWall: true },
   home: {},
 };
 
@@ -37,7 +38,10 @@ const PER_ROOM = {
     await p.evaluate(() => (localStorage.clear(), localStorage.setItem("expo-cookie-ok", "true")));
     await p.goto(`${BASE}/oda?mekan=${slug}&render=1`);
     await p.waitForFunction(() => window.__engine && window.__engine.builder && window.__engine.builder.items.length > 0, null, { timeout: 90000 });
-    await p.waitForTimeout(4000);
+    // wait until every preset piece has landed (their drop animations run slowly in a software GPU)
+    await p.waitForFunction(() => { const b = window.__engine.builder; return b.items.length >= 1 && !b.anims.length; }, null, { timeout: 90000, polling: 500 });
+    await p.waitForTimeout(3000);
+    await p.waitForFunction(() => !window.__engine.builder.anims.length, null, { timeout: 90000, polling: 500 });
     const r = await p.evaluate(() => window.__roomGLB());
     const glb = path.join(tmp, env + ".glb"), png = path.join(tmp, env + ".png");
     fs.writeFileSync(glb, Buffer.from(r.glb, "base64"));
@@ -64,5 +68,6 @@ const PER_ROOM = {
     console.log("room-" + env + ".webp");
   }
   await b.close();
-  fs.rmSync(tmp, { recursive: true, force: true });
+  if (process.env.KEEP) console.log("kept " + tmp);
+  else fs.rmSync(tmp, { recursive: true, force: true });
 })();

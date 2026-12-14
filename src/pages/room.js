@@ -1,7 +1,8 @@
 // /oda: room designer (desktop and tablet). Phones get a gallery of the spaces instead.
 import { $, $$, esc, icon, store } from "../core/dom.js";
 import { t, pick } from "../core/i18n.js";
-import { need3d, engine, onProgress } from "../core/three.js";
+import { need3d, engine, modelsFor, warmModels } from "../core/three.js";
+import { onWarm, warmProgress } from "../core/glb-cache.js";
 import { navigate } from "../core/router.js";
 import {
   PRODUCTS, FABRICS, TOPS, productIds, isDining, defaultFabric, defaultOpts, optKey, fabricName, quote, thumb,
@@ -43,6 +44,10 @@ export function roomPage({ view, query }) {
   state.steps ||= {};
   const save = () => store.set(KEY, state);
   save();
+  // start the model downloads now, alongside engine.js, instead of after the room is built
+  const models = [...new Set(state.items.flatMap((it) => (PRODUCTS[it.pid] ? modelsFor(it.pid, it.fid) : [])))];
+  warmModels(models);
+  need3d();
 
   view.innerHTML = `<section class="bld">
     <div class="bhead" id="bhead">
@@ -52,6 +57,7 @@ export function roomPage({ view, query }) {
       <p class="btip" id="btip" aria-live="polite"></p>
     </div>
     <div class="bst" id="bvw">
+      <img class="bph" id="bph" src="/renders/room-${state.env}.webp" alt="" decoding="async" fetchpriority="high">
       <div class="vload" id="pload"><span>${esc(t("v.loading"))}</span></div>
       <div class="envs chips" role="group" aria-label="${esc(t("p.env"))}">${ROOMS.map((r) => `<button type="button" data-env="${r}" class="${r === state.env ? "on" : ""}" aria-pressed="${r === state.env}">${esc(t("env." + r))}</button>`).join("")}</div>
       <aside class="insp" id="insp" aria-live="polite"></aside>
@@ -63,9 +69,9 @@ export function roomPage({ view, query }) {
   </section>`;
 
   let alive = true;
-  const unprog = onProgress((pc) => {
+  const unprog = onWarm(() => {
     const l = $("#pload span");
-    l && (l.textContent = `${t("v.loading")} ${pc}%`);
+    l && (l.textContent = `${t("v.loading")} ${Math.round(warmProgress(models) * 100)}%`);
   });
 
   const tip = () => {
@@ -117,6 +123,10 @@ export function roomPage({ view, query }) {
   }
 
   need3d().then(async () => {
+    // building the room blocks the page for a moment: let the photo of the room paint first
+    const ph0 = $("#bph");
+    await Promise.race([ph0 ? ph0.decode().catch(() => {}) : null, new Promise((r) => setTimeout(r, 400))]);
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
     if (!alive || !$("#bvw")) return;
     const b = engine.builder;
     b.onSelect = (o) => inspector(o);
@@ -128,19 +138,32 @@ export function roomPage({ view, query }) {
     b.mount($("#bvw"));
     b.clear();
     b.setEnv(state.env, true);
+    // compile the room's shaders without freezing the page (parallel compile where the GPU
+    // driver offers it); the photo of the room stays on screen until the live room is drawn
+    try {
+      await b.R.compileAsync(b.S, b.cam);
+    } catch {}
+    if (!alive) return;
+    b.invalidate(6);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (!alive) return;
+    unprog();
     $("#pload")?.remove();
-    for (const [i, it] of state.items.entries()) {
-      if (!PRODUCTS[it.pid]) continue;
-      setTimeout(() => alive && b.add(it, it.x, it.z, true).then(tip), 250 + i * 160);
-    }
+    const ph = $("#bph");
+    if (ph) (ph.classList.add("out"), setTimeout(() => ph.remove(), 600));
+    state.items.forEach((it, i) => {
+      if (PRODUCTS[it.pid]) setTimeout(() => alive && b.add(it, it.x, it.z, true).then(tip), 120 + i * 140);
+    });
     const queued = takeRoomItem();
-    if (queued) setTimeout(() => alive && add({ key: queued.pid, pid: queued.pid, fid: queued.fid, opts: queued.opts }), 400 + state.items.length * 160);
+    if (queued) setTimeout(() => alive && add({ key: queued.pid, pid: queued.pid, fid: queued.fid, opts: queued.opts }), 260 + state.items.length * 140);
   });
 
   $(".bst .envs").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-env]");
     if (!btn) return;
     state.env = btn.dataset.env;
+    const ph = $("#bph");
+    if (ph) ph.src = `/renders/room-${state.env}.webp`;
     $$(".bst .envs button").forEach((x) => (x.classList.toggle("on", x === btn), x.setAttribute("aria-pressed", x === btn)));
     engine.builder && engine.builder.setEnv(state.env);
     history.replaceState(history.state, "", "/oda?mekan=" + ROOM_SLUG[state.env]);

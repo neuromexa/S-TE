@@ -727,7 +727,9 @@ function lobby(g) {
   const H = 3.9;
   const wall = mat("#ffffff", 0.95, 0, plasterTex("#ece2d4"));
   shell(g, { floor: mat("#ffffff", 0.18, 0, marbleTex()), back: wall, sides: wall, h: H, base: "#d6c7b1" });
-  // three arched niches lit from inside, a mirror in the middle one, columns between
+  // three arched niches lit from inside, a mirror in the middle one, columns between.
+  // The mirror is lightly bronzed and polished smooth: a slightly rough one spreads the sun's
+  // highlight over its whole face and reads as a white, glowing doorway in the rendered photo.
   const niche = mat("#d9c7ad", 0.9);
   for (const x of [-3, 0, 3]) {
     put(g, new Mesh(new ShapeGeometry(archShape(1.7, 3.0), 40), niche), x, 0, B + 0.006, { cast: false });
@@ -737,7 +739,7 @@ function lobby(g) {
     box(g, 0.03, 2.15, 0.05, BRASS(), x - 0.85, 1.075, B + 0.03, { cast: false });
     box(g, 0.03, 2.15, 0.05, BRASS(), x + 0.85, 1.075, B + 0.03, { cast: false });
   }
-  put(g, new Mesh(new ShapeGeometry(archShape(1.1, 2.3), 40), new MeshStandardMaterial({ color: "#dfe3e0", metalness: 1, roughness: 0.07 })), 0, 0.35, B + 0.015, { cast: false });
+  put(g, new Mesh(new ShapeGeometry(archShape(1.1, 2.3), 40), new MeshStandardMaterial({ color: "#a89f90", metalness: 1, roughness: 0.02 })), 0, 0.35, B + 0.015, { cast: false });
   for (const x of [-3, 3]) {
     box(g, 0.5, 0.9, 0.32, mat("#ffffff", 0.3, 0, marbleTex("#efe9e1", "120,110,105", false, "barmarble")), x, 0.45, B + 0.18);
     vase(g, x, 0.9, B + 0.18, 0.55, x < 0 ? "#1f4a3a" : "#c2562b");

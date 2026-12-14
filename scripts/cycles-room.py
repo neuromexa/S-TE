@@ -55,8 +55,8 @@ for mat in bpy.data.materials:
     lit = es.default_value > 0 and (em.is_linked or sum(em.default_value[:3]) > 0.01)
     if lit:
         es.default_value *= cfg.get("glow", 1.6)
-    # a little sheen of real wax/varnish on everything that is not fabric
-    if "Coat Weight" in bsdf.inputs and bsdf.inputs["Roughness"].default_value < 0.65 and not lit:
+    # a little sheen of real wax/varnish on everything that is not fabric or bare metal
+    if "Coat Weight" in bsdf.inputs and bsdf.inputs["Roughness"].default_value < 0.65 and bsdf.inputs["Metallic"].default_value < 0.5 and not lit:
         bsdf.inputs["Coat Weight"].default_value = 0.08
         bsdf.inputs["Coat Roughness"].default_value = 0.2
 
@@ -75,13 +75,34 @@ lp = nt.nodes.new("ShaderNodeLightPath")
 wall = nt.nodes.new("ShaderNodeBackground")
 w = cfg.get("backWall", "#d8c8b2").lstrip("#")
 wall.inputs["Color"].default_value = tuple(int(w[i : i + 2], 16) / 255 for i in (0, 2, 4)) + (1,)
-wall.inputs["Strength"].default_value = 0.9
+wall.inputs["Strength"].default_value = cfg.get("backWallStrength", 0.9)
 mix = nt.nodes.new("ShaderNodeMixShader")
 outn = nt.nodes["World Output"]
 nt.links.new(lp.outputs["Is Glossy Ray"], mix.inputs[0])
 nt.links.new(bg.outputs[0], mix.inputs[1])
 nt.links.new(wall.outputs[0], mix.inputs[2])
 nt.links.new(mix.outputs[0], outn.inputs["Surface"])
+
+# a wall behind the camera that only reflections see. Polished metal samples the bright sky
+# through the open front directly (as a light), so the world trick above is not enough for a
+# mirror facing the camera: it rendered as a white, glowing doorway.
+if cfg.get("frontWall"):
+    bpy.ops.mesh.primitive_plane_add(size=1)
+    fw = bpy.context.active_object
+    fw.scale = (40, 12, 1)
+    fw.rotation_euler = (math.radians(90), 0, 0)
+    fw.location = to_blender([0, 2.0, cfg["pos"][2] + 0.6])
+    fm = bpy.data.materials.new("front_wall")
+    fm.use_nodes = True
+    fb = fm.node_tree.nodes["Principled BSDF"]
+    fb.inputs["Base Color"].default_value = wall.inputs["Color"].default_value
+    fb.inputs["Roughness"].default_value = 0.9
+    fw.data.materials.append(fm)
+    fw.visible_camera = False
+    fw.visible_diffuse = False
+    fw.visible_shadow = False
+    fw.visible_volume_scatter = False
+    fw.visible_transmission = False
 
 # ---------- camera
 cam_data = bpy.data.cameras.new("cam")
