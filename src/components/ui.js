@@ -2,6 +2,7 @@
 import { $, esc, icon } from "../core/dom.js";
 import { t, pick, getLang } from "../core/i18n.js";
 import { PRODUCTS, FABRICS, img, productUrl, fabricName, SWATCH_IMG, defaultFabric, catOf } from "../core/catalog.js";
+import { BRAND } from "../content/brand.js";
 
 export function productCard(id, { large = false, lazy = true } = {}) {
   const p = PRODUCTS[id];
@@ -40,7 +41,9 @@ export function contactForm({ variant = "contact", prefill = "", type = "quote" 
   </form>`;
 }
 
-/** Submit to /api/contact; if mail is not configured there, open the visitor's email app. */
+/** Submit to /api/contact. Where that cannot send (no mail service set up, a static host such
+ * as Netlify without the function, offline), open the visitor's email app with the message
+ * ready, addressed to CONTACT_TO from the server or else the site's email. */
 export function bindForm(root = document, extra = () => ({})) {
   const form = $("#form", root);
   if (!form) return;
@@ -55,20 +58,23 @@ export function bindForm(root = document, extra = () => ({})) {
     const btn = form.querySelector("[type=submit]");
     btn.disabled = true;
     out.textContent = t("f.sending");
+    const byMail = (to) => {
+      const sub = encodeURIComponent(`${body.typeLabel || t("f.t.quote")}: ${body.name}`);
+      const txt = encodeURIComponent([body.message, "", body.name, body.company, body.phone, body.city, body.qty, body.email].filter((x) => x).join("\n"));
+      location.href = `mailto:${to}?subject=${sub}&body=${txt}`;
+      out.textContent = t("f.mail");
+    };
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         out.textContent = t("f.sent");
         form.reset();
-      } else if (d.to) {
-        const sub = encodeURIComponent(`${body.typeLabel || "Teklif talebi"}: ${body.name}`);
-        const txt = encodeURIComponent([body.message, "", body.name, body.company, body.phone, body.city, body.qty, body.email].filter((x) => x !== undefined).join("\n"));
-        location.href = `mailto:${d.to}?subject=${sub}&body=${txt}`;
-        out.textContent = t("f.mail");
-      } else out.textContent = t("f.fail");
+      } else if (r.status === 400) out.textContent = t("f.req");
+      else if (r.status >= 500 && r.status !== 503) out.textContent = t("f.fail");
+      else byMail([].concat(d.to || BRAND.email).join(","));
     } catch {
-      out.textContent = t("f.fail");
+      byMail(BRAND.email);
     }
     btn.disabled = false;
   });
