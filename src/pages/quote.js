@@ -8,7 +8,7 @@ import { updateCount } from "../components/layout.js";
 export function quotePage({ view }) {
   const draw = () => {
     const items = quote.items;
-    const roomImg = store.get("expo-roomimg", "");
+    const roomImg = store.get("neopruva-roomimg", "");
     const prefill = items.length ? t("q.prefill") + "\n" + quote.lines().join("\n") : "";
     view.innerHTML = `<section class="phead"><div class="wrap">
       <nav class="crumbs" aria-label="breadcrumb"><a href="/">${esc(t("nav.home"))}</a><span>/</span><span>${esc(t("q.title"))}</span></nav>

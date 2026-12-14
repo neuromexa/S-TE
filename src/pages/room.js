@@ -26,7 +26,7 @@ const PRESETS = {
 };
 export const roomPreset = (env) => PRESETS[env]();
 
-const KEY = "expo-room4";
+const KEY = "neopruva-room4";
 const loadState = () => {
   const s = store.get(KEY, null);
   return s && ROOMS.includes(s.env) && Array.isArray(s.items) ? s : null;
@@ -205,7 +205,7 @@ export function roomPage({ view, query }) {
     const b = engine.builder;
     if (!b) return;
     b.select(null);
-    store.set("expo-roomimg", b.items.length ? b.shot() : "");
+    store.set("neopruva-roomimg", b.items.length ? b.shot() : "");
     for (const o of b.items) {
       const u = o.userData;
       quote.add({ id: u.pid, fid: u.fid, ok: optKey(u.opts && isDining(u.pid) ? u.opts : null), img: thumb(u.pid, u.fid) });

@@ -1,19 +1,30 @@
-// Legal pages and the About page. DRAFT texts with placeholders in [brackets];
-// company values come from brand.js. Have them reviewed by a lawyer before going live.
-import { BRAND } from "./brand.js";
+// Legal pages and the About page. DRAFT texts: have them reviewed by a lawyer before going live.
+// Company values come from brand.js; a line (or " · " part of a line) whose value is not set
+// there yet is left out, so no [placeholder] ever shows on the site.
+import { BRAND, isSet, companyName } from "./brand.js";
 import { pick } from "../core/i18n.js";
 
-export const LEGAL_UPDATED = "2026-12-13";
+export const LEGAL_UPDATED = "2026-12-14";
 
-const fill = (s) =>
-  s
-    .replaceAll("{company}", BRAND.company)
-    .replaceAll("{brand}", BRAND.name)
-    .replaceAll("{email}", BRAND.email)
-    .replaceAll("{phone}", BRAND.phone)
-    .replaceAll("{address}", pick(BRAND.address))
-    .replaceAll("{mersis}", BRAND.mersis)
-    .replaceAll("{kep}", BRAND.kep);
+const VALUES = () => ({
+  company: [companyName(), true],
+  brand: [BRAND.name, true],
+  email: [BRAND.email, true],
+  phone: [BRAND.phone, isSet(BRAND.phone)],
+  address: [pick(BRAND.address), isSet(BRAND.address)],
+  mersis: [BRAND.mersis, isSet(BRAND.mersis)],
+  kep: [BRAND.kep, isSet(BRAND.kep)],
+});
+const fill = (s) => {
+  const v = VALUES();
+  const missing = (part) => [...part.matchAll(/\{(\w+)\}/g)].some(([, k]) => v[k] && !v[k][1]);
+  const lines = s.split("\n");
+  return lines
+    .map((line) => line.split(" · ").filter((part) => !missing(part)).join(" · "))
+    .filter((line, i) => line !== "" || lines[i] === "") // drop lines that lost every part
+    .join("\n")
+    .replace(/\{(\w+)\}/g, (m, k) => (v[k] ? v[k][0] : m));
+};
 
 const PAGES = {
   "/kvkk": {
@@ -47,7 +58,7 @@ Kişisel verileriniz KVKK madde 5/2 kapsamında; bir sözleşmenin kurulması ve
 
 ## 5. Aktarım
 
-Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak; web sitesinin barındırma hizmetini ve form e-postalarının iletimini sağlayan hizmet sağlayıcılarına aktarılabilir. Bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir; yurt dışına aktarım KVKK madde 9’daki şartlara uygun olarak yapılır. [Kullanılan hizmet sağlayıcıları ve aktarım dayanağı burada belirtilecektir.] Ayrıca talep halinde yetkili kamu kurum ve kuruluşlarına aktarım yapılabilir.
+Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak; web sitesinin barındırma hizmetini ve form e-postalarının iletimini sağlayan hizmet sağlayıcılarına aktarılabilir. Bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir; yurt dışına aktarım KVKK madde 9’daki şartlara uygun olarak yapılır. Kullanılan hizmet sağlayıcıları: web sitesi barındırma için Vercel Inc. (ABD), form e-postalarının iletimi için Resend (ABD). Ayrıca talep halinde yetkili kamu kurum ve kuruluşlarına aktarım yapılabilir.
 
 ## 6. Toplama yöntemi
 
@@ -89,7 +100,7 @@ Your data is processed under KVKK Article 5/2: it is directly related to conclud
 
 ## 5. Transfers
 
-Limited to the purposes above, your data may be transferred to the providers that host the website and deliver form emails. Their servers may be located abroad; such transfers follow KVKK Article 9. [The providers used and the legal basis of the transfer will be listed here.] Data may also be shared with authorised public bodies on request.
+Limited to the purposes above, your data may be transferred to the providers that host the website and deliver form emails. Their servers may be located abroad; such transfers follow KVKK Article 9. The providers used are Vercel Inc. (USA) for website hosting and Resend (USA) for delivering form emails. Data may also be shared with authorised public bodies on request.
 
 ## 6. Collection method
 
@@ -120,7 +131,7 @@ Bilgilerinizi yalnızca talebinizi yanıtlamak, teklif hazırlamak ve sizinle il
 
 ## Saklama süresi
 
-Form bilgileri, talebin sonuçlanması ve ilgili mevzuatta öngörülen süreler boyunca saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. [Saklama süreleri şirket politikasına göre belirtilecektir.]
+Form bilgileri, talebin sonuçlanması ve ilgili mevzuatta öngörülen süreler boyunca saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Sözleşmeye dönüşmeyen talepler en geç iki yıl içinde silinir; sözleşmeye dönüşen talepler ve ticari yazışmalar Türk Ticaret Kanunu’nun öngördüğü süre (on yıl) boyunca saklanır.
 
 ## Güvenlik
 
@@ -151,7 +162,7 @@ We use your information only to answer your request, prepare quotes and contact 
 
 ## Retention
 
-Form data is kept until the request is concluded and for the periods required by law, then deleted, destroyed or anonymised. [Retention periods will be set out according to company policy.]
+Form data is kept until the request is concluded and for the periods required by law, then deleted, destroyed or anonymised. Requests that do not lead to a contract are deleted within two years at the latest; requests that do, and business correspondence, are kept for the period set by the Turkish Commercial Code (ten years).
 
 ## Security
 
@@ -182,11 +193,11 @@ Sitede reklam, pazarlama veya ziyaretçi takibi amaçlı çerez ya da üçüncü
 
 Sitenin çalışması için tarayıcınızın yerel depolamasında (localStorage) yalnızca şu bilgiler tutulur:
 
-- **expo-lang:** seçtiğiniz dil (Türkçe / İngilizce).
-- **expo-list3:** teklif listenize eklediğiniz ürünler ve seçenekleri.
-- **expo-room4:** oda tasarlayıcıda kurduğunuz düzen.
-- **expo-roomimg:** teklif listesinde gösterilen oda görüntüsü.
-- **expo-cookie-ok:** bu bilgilendirmeyi kapattığınız.
+- **neopruva-lang:** seçtiğiniz dil (Türkçe / İngilizce).
+- **neopruva-list3:** teklif listenize eklediğiniz ürünler ve seçenekleri.
+- **neopruva-room4:** oda tasarlayıcıda kurduğunuz düzen.
+- **neopruva-roomimg:** teklif listesinde gösterilen oda görüntüsü.
+- **neopruva-cookie-ok:** bu bilgilendirmeyi kapattığınız.
 
 Bu bilgiler yalnızca cihazınızda kalır, bize gönderilmez ve siz silene kadar saklanır.
 
@@ -207,11 +218,11 @@ The site uses no advertising, marketing or visitor-tracking cookies and no third
 
 To work, the site keeps only the following in your browser’s local storage:
 
-- **expo-lang:** the language you chose (Turkish / English).
-- **expo-list3:** the pieces and options in your quote list.
-- **expo-room4:** the layout you built in the room designer.
-- **expo-roomimg:** the room image shown in the quote list.
-- **expo-cookie-ok:** that you closed this notice.
+- **neopruva-lang:** the language you chose (Turkish / English).
+- **neopruva-list3:** the pieces and options in your quote list.
+- **neopruva-room4:** the layout you built in the room designer.
+- **neopruva-roomimg:** the room image shown in the quote list.
+- **neopruva-cookie-ok:** that you closed this notice.
 
 This information stays on your device, is not sent to us and is kept until you delete it.
 
@@ -250,7 +261,7 @@ Site “olduğu gibi” sunulur. Kesintisiz veya hatasız çalışacağı garant
 
 ## Uygulanacak hukuk
 
-Bu koşullar Türk hukukuna tabidir. Uyuşmazlıklarda [İl] mahkemeleri ve icra daireleri yetkilidir.
+Bu koşullar Türk hukukuna tabidir. Uyuşmazlıklarda Şirket merkezinin bulunduğu yer mahkemeleri ve icra daireleri yetkilidir.
 
 ## İletişim
 
@@ -279,7 +290,7 @@ The site is provided “as is”. Uninterrupted or error-free operation is not g
 
 ## Governing law
 
-These terms are governed by Turkish law. The courts and enforcement offices of [City] have jurisdiction.
+These terms are governed by Turkish law. The courts and enforcement offices where the Company has its registered seat have jurisdiction.
 
 ## Contact
 
@@ -292,7 +303,7 @@ These terms are governed by Turkish law. The courts and enforcement offices of [
 
 ## Sipariş
 
-Siparişler, yazılı teklifin onaylanması ve [ön ödeme / ödeme planı] ile kesinleşir. Onaydan sonra yapılan ölçü, renk veya adet değişiklikleri teslim süresini ve fiyatı etkileyebilir.
+Siparişler, yazılı teklifin onaylanması ve teklifte belirtilen ödeme koşullarının yerine getirilmesi ile kesinleşir. Onaydan sonra yapılan ölçü, renk veya adet değişiklikleri teslim süresini ve fiyatı etkileyebilir.
 
 ## Teslim süresi
 
@@ -301,12 +312,12 @@ Teslim süresi ürüne, adede ve seçeneklere göre değişir ve teklifte belirt
 ## Teslimat
 
 - Teslim yeri, şekli ve nakliye bedeli teklifte belirtilir.
-- Ürünler korumalı ambalajla sevk edilir. [Kurulum hizmeti verilip verilmediği burada belirtilecektir.]
+- Ürünler korumalı ambalajla sevk edilir. Yerinde kurulum hizmeti verilecekse teklifte ayrıca belirtilir.
 - Teslimat sırasında ürünleri sipariş listesiyle karşılaştırın; dış hasar varsa teslim belgesine not düşün ve fotoğraflayın.
 
 ## Hasar ve eksik bildirimi
 
-Taşıma kaynaklı hasar veya eksikleri teslimattan itibaren [X] iş günü içinde, fotoğraflarıyla birlikte {email} adresine bildirin.
+Taşıma kaynaklı hasar veya eksikleri teslimattan itibaren en geç iki gün içinde (Türk Ticaret Kanunu md. 23), fotoğraflarıyla birlikte {email} adresine bildirin.
 
 ## İade ve değişim
 
@@ -316,7 +327,7 @@ Taşıma kaynaklı hasar veya eksikleri teslimattan itibaren [X] iş günü içi
 
 ## Garanti
 
-Garanti kapsamı ve süresi ürün ve sözleşmeye göre belirlenir. Hatalı kullanım, uygun olmayan temizlik ürünleri ve olağan aşınma garanti kapsamı dışındadır. [Garanti süreleri burada belirtilecektir.]
+Garanti kapsamı ve süresi ürün ve sözleşmeye göre belirlenir. Hatalı kullanım, uygun olmayan temizlik ürünleri ve olağan aşınma garanti kapsamı dışındadır. Garanti süresi teklifte ve sipariş onayında yazılı olarak belirtilir.
 
 ## Tüketiciler
 
@@ -325,7 +336,7 @@ Nihai tüketici olarak alışveriş yapıyorsanız, 6502 sayılı Tüketicinin K
 
 ## Orders
 
-Orders are confirmed by approving the written quote and [advance payment / payment plan]. Changes to sizes, colours or quantities after approval may affect lead time and price.
+Orders are confirmed by approving the written quote and meeting the payment terms stated in the quote. Changes to sizes, colours or quantities after approval may affect lead time and price.
 
 ## Lead time
 
@@ -334,12 +345,12 @@ Lead time depends on the product, quantity and options and is stated in the quot
 ## Delivery
 
 - Delivery place, method and shipping cost are stated in the quote.
-- Goods are shipped in protective packaging. [Whether installation is offered will be stated here.]
+- Goods are shipped in protective packaging. Where on-site installation is offered, it is stated separately in the quote.
 - On delivery, compare the goods with the order list; note any visible damage on the delivery document and photograph it.
 
 ## Reporting damage or shortages
 
-Report transport damage or missing items within [X] working days of delivery, with photos, to {email}.
+Report transport damage or missing items within two days of delivery at the latest (Turkish Commercial Code, Art. 23), with photos, to {email}.
 
 ## Returns and exchanges
 
@@ -349,7 +360,7 @@ Report transport damage or missing items within [X] working days of delivery, wi
 
 ## Warranty
 
-Warranty scope and period depend on the product and contract. Misuse, unsuitable cleaning products and normal wear are not covered. [Warranty periods will be stated here.]
+Warranty scope and period depend on the product and contract. Misuse, unsuitable cleaning products and normal wear are not covered. The warranty period is stated in writing in the quote and the order confirmation.
 
 ## Consumers
 
@@ -359,7 +370,9 @@ If you buy as a consumer, your rights under Turkish Consumer Protection Law No. 
   "/hakkimizda": {
     key: "nav.about",
     about: true,
-    tr: `[Şirket hikâyesi buraya gelecek: kuruluş yılı, kurucular, üretim yeri ve markanın çıkış noktası.]
+    tr: `Adımız iki kelimeden geliyor. **Neo** yeni demek: bugünün ticaretini yeni bir yaklaşımla yapıyoruz. **Pruva**, geminin suyu yaran, yolu açan ucu. Logomuzdaki iki parça bir yapbozun parçaları gibi birbirine oturur; bir yanda üretici, öbür yanda müşteri. Bizim işimiz ikisini eksiksiz eşleştirmek.
+
+Mobilyada bu, doğru masayı, doğru sandalyeyi ve doğru kumaşı doğru mekânla buluşturmak demek. Siteyi de bunun için kurduk: ürünleri 3B inceleyip seçeneklerini belirleyebilir, mekânınıza yerleştirip görebilir ve hepsini tek bir teklif listesinde bize gönderebilirsiniz.
 
 ## Ne yapıyoruz
 
@@ -378,10 +391,12 @@ Restoran, kafe, otel ve konut projeleri için toptan yemek takımları, sandalye
 - **Esneklik:** projeye göre seçenek ve ölçü uyarlaması.
 - **Açıklık:** fiyat, teslim süresi ve koşulların yazılı teklifte net olarak belirtilmesi.
 
-## Rakamlarla
+## Bize ulaşın
 
-[Üretim alanı, tamamlanan proje sayısı, ihracat yapılan ülke sayısı gibi bilgiler doğrulandıktan sonra buraya eklenecek.]`,
-    en: `[Company story goes here: year founded, founders, production site and the brand’s starting point.]
+Bir projeniz mi var? [Teklif listenizi](/teklif) oluşturun ya da [iletişim sayfamızdan](/iletisim) yazın; size özel teklifle dönelim.`,
+    en: `Our name joins two words. **Neo** means new: we do today’s trade with a new approach. **Pruva** is Turkish for the bow of a ship, the point that cuts the water and opens the way. The two pieces of our logo fit together like a puzzle: the maker on one side, the buyer on the other. Our job is to match them perfectly.
+
+In furniture that means bringing the right table, the right chair and the right fabric to the right space. That is why we built this site: inspect the pieces in 3D, set their options, place them in your space and send everything to us in a single quote list.
 
 ## What we do
 
@@ -400,9 +415,9 @@ We supply dining sets, chairs and seating wholesale for restaurants, cafés, hot
 - **Flexibility:** options and sizes adapted to the project.
 - **Clarity:** prices, lead times and terms stated clearly in a written quote.
 
-## In numbers
+## Get in touch
 
-[Facts such as production area, completed projects and export countries will be added here once confirmed.]`,
+Have a project? Build your [quote list](/teklif) or write to us from the [contact page](/iletisim) and we will come back with a quote.`,
   },
 };
 

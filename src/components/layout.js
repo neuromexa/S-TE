@@ -2,7 +2,7 @@
 import { $, $$, esc, icon, store } from "../core/dom.js";
 import { t, pick, getLang, LANGS } from "../core/i18n.js";
 import { CATS, catUrl, quote } from "../core/catalog.js";
-import { BRAND } from "../content/brand.js";
+import { BRAND, isSet } from "../content/brand.js";
 
 export const LEGAL = [
   ["/kvkk", "legal.kvkk"],
@@ -108,10 +108,12 @@ export function renderFooter() {
       <li><a href="/iletisim">${esc(t("nav.contact"))}</a></li></ul></div>
     <div><h3>${esc(t("foot.legal"))}</h3><ul>${LEGAL.map(([h, k]) => `<li><a href="${h}">${esc(t(k))}</a></li>`).join("")}</ul></div>
     <div class="fcontact"><h3>${esc(t("foot.contact"))}</h3><ul>
-      <li>${icon("phone")}<a href="tel:${tel}">${esc(BRAND.phone)}</a></li>
+      ${isSet(BRAND.phone) ? `<li>${icon("phone")}<a href="tel:${tel}">${esc(BRAND.phone)}</a></li>` : ""}
       <li>${icon("mail")}<a href="mailto:${esc(BRAND.email)}">${esc(BRAND.email)}</a></li>
-      <li>${icon("pin")}<span>${esc(pick(BRAND.address))}</span></li>
-      <li>${icon("clock")}<span>${esc(pick(BRAND.hours))}</span></li></ul></div>
+      ${BRAND.whatsapp ? `<li>${icon("chat")}<a href="https://wa.me/${esc(BRAND.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}
+      ${isSet(BRAND.address) ? `<li>${icon("pin")}<span>${esc(pick(BRAND.address))}</span></li>` : ""}
+      ${isSet(BRAND.hours) ? `<li>${icon("clock")}<span>${esc(pick(BRAND.hours))}</span></li>` : ""}
+      <li>${icon("arrow")}<a href="/iletisim">${esc(t("nav.contact"))}</a></li></ul></div>
   </div>
   <div class="wrap fbar">
     <p>© ${new Date().getFullYear()} ${esc(BRAND.name)}. ${esc(t("foot.rights"))} ${esc(t("foot.note"))}</p>
@@ -122,12 +124,12 @@ export function renderFooter() {
 }
 
 export function cookieNotice() {
-  if (store.get("expo-cookie-ok", false) || $(".cookie")) return;
+  if (store.get("neopruva-cookie-ok", false) || $(".cookie")) return;
   const el = document.createElement("div");
   el.className = "cookie";
   el.setAttribute("role", "region");
   el.setAttribute("aria-label", t("cookie.more"));
   el.innerHTML = `<p>${esc(t("cookie.text"))} <a href="/cerez-politikasi">${esc(t("cookie.more"))}</a></p><button class="btn sm" type="button">${esc(t("cookie.ok"))}</button>`;
-  el.querySelector("button").addEventListener("click", () => (store.set("expo-cookie-ok", true), el.remove()));
+  el.querySelector("button").addEventListener("click", () => (store.set("neopruva-cookie-ok", true), el.remove()));
   document.body.append(el);
 }

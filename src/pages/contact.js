@@ -2,7 +2,7 @@
 import { esc, icon } from "../core/dom.js";
 import { t, pick } from "../core/i18n.js";
 import { quote } from "../core/catalog.js";
-import { BRAND } from "../content/brand.js";
+import { BRAND, isSet } from "../content/brand.js";
 import { contactForm, bindForm } from "../components/ui.js";
 
 const FAQ = [
@@ -17,7 +17,7 @@ const FAQ = [
 export function contactPage({ view, query }) {
   const tel = BRAND.phone.replace(/[^\d+]/g, "");
   const addr = pick(BRAND.address);
-  const realAddr = !addr.includes("[");
+  const realAddr = isSet(BRAND.address), hasPhone = isSet(BRAND.phone), hasHours = isSet(BRAND.hours);
   const n = quote.items.length;
   const type = ["quote", "sample", "dealer", "other"].includes(query.get("talep")) ? query.get("talep") : "quote";
   const row = (ic, label, value, href) =>
@@ -29,25 +29,24 @@ export function contactPage({ view, query }) {
       <h1>${esc(t("c.title"))}</h1>
       <p class="lead">${esc(t("c.lead"))}</p>
       <ul class="channels">
-        ${row("phone", t("c.phone"), BRAND.phone, "tel:" + tel)}
+        ${hasPhone ? row("phone", t("c.phone"), BRAND.phone, "tel:" + tel) : ""}
         ${row("mail", t("c.email"), BRAND.email, "mailto:" + BRAND.email)}
         ${BRAND.whatsapp ? row("chat", t("c.whatsapp"), t("c.whatsappGo"), "https://wa.me/" + BRAND.whatsapp) : ""}
-        ${row("pin", t("c.address"), addr)}
-        ${row("clock", t("c.hours"), pick(BRAND.hours))}
+        ${realAddr ? row("pin", t("c.address"), addr) : ""}
+        ${hasHours ? row("clock", t("c.hours"), pick(BRAND.hours)) : ""}
       </ul>
       ${n ? `<a class="qnote" href="/teklif">${icon("list")}<span>${esc(t("c.quoteBox", { n }))} <u>${esc(t("c.quoteGo"))}</u></span></a>` : ""}
     </div>
     <div class="cform"><h2>${esc(t("c.formTitle"))}</h2><p class="sub">${esc(t("c.formLead"))}</p>${contactForm({ variant: "contact", type })}</div>
   </div></div></section>
-  <section class="band"><div class="wrap visit">
+  ${realAddr ? `<section class="band"><div class="wrap visit">
     <div class="map" role="img" aria-label="${esc(t("c.map"))}">
-      ${realAddr ? `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" rel="noopener">${icon("pin")}Google Maps</a>` : ""}
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" rel="noopener">${icon("pin")}Google Maps</a>
       <svg viewBox="0 0 600 380" aria-hidden="true"><rect width="600" height="380" fill="#ffe0c2"/><g stroke="#fff4e2" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-20 250 C120 230 220 290 360 250 S560 170 640 190"/><path d="M150 -20 L210 400"/><path d="M420 -20 C400 120 470 240 430 400"/><path d="M-20 90 L640 130"/></g><g stroke="#fff4e2" stroke-width="7" fill="none"><path d="M60 -10 L90 400M300 -10 L320 400M520 -10 L560 400M-10 330 L620 340M-10 30 L620 50"/></g><rect x="236" y="150" width="70" height="50" rx="6" fill="#5cc08f"/><rect x="330" y="160" width="60" height="60" rx="6" fill="#cfe6df"/><circle cx="300" cy="175" r="34" fill="#ff5b1f" opacity=".18"/><path d="M300 140c-15 0-26 11-26 25 0 19 26 43 26 43s26-24 26-43c0-14-11-25-26-25z" fill="#ff5b1f"/><circle cx="300" cy="165" r="9" fill="#fff4e2"/></svg>
-      ${realAddr ? "" : `<p>${esc(t("c.map"))}</p>`}
     </div>
     <div class="vtext"><p class="eyebrow">${esc(t("c.address"))}</p><h2>${esc(t("c.visitTitle"))}</h2><p class="lead">${esc(t("c.visitLead"))}</p>
-      <dl class="spec"><div><dt>${esc(t("c.address"))}</dt><dd>${esc(addr)}</dd></div><div><dt>${esc(t("c.hours"))}</dt><dd>${esc(pick(BRAND.hours))}</dd></div><div><dt>${esc(t("c.phone"))}</dt><dd><a href="tel:${tel}">${esc(BRAND.phone)}</a></dd></div></dl></div>
-  </div></section>
+      <dl class="spec"><div><dt>${esc(t("c.address"))}</dt><dd>${esc(addr)}</dd></div>${hasHours ? `<div><dt>${esc(t("c.hours"))}</dt><dd>${esc(pick(BRAND.hours))}</dd></div>` : ""}${hasPhone ? `<div><dt>${esc(t("c.phone"))}</dt><dd><a href="tel:${tel}">${esc(BRAND.phone)}</a></dd></div>` : ""}</dl></div>
+  </div></section>` : ""}
   <section class="band soft"><div class="wrap faqw"><div><h2>${esc(t("c.faqTitle"))}</h2></div>
     <div class="faq">${FAQ.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(pick(q))}${icon("plus")}</summary><p>${esc(pick(a))}</p></details>`).join("")}</div>
   </div></section>`;

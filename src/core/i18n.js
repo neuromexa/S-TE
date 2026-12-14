@@ -2,13 +2,13 @@
 import { store } from "./dom.js";
 
 export const LANGS = ["tr", "en"];
-let lang = store.get("expo-lang", "");
+let lang = store.get("neopruva-lang", "");
 if (!LANGS.includes(lang)) lang = (navigator.language || "tr").slice(0, 2) === "en" ? "en" : "tr";
 
 export const getLang = () => lang;
 export const setLang = (l) => {
   lang = LANGS.includes(l) ? l : "tr";
-  store.set("expo-lang", lang);
+  store.set("neopruva-lang", lang);
   document.documentElement.lang = lang;
 };
 const ix = () => (lang === "en" ? 1 : 0);
@@ -222,7 +222,6 @@ const S = {
   "blog.cta": ["Yazıda geçen ürünleri 3B inceleyin", "Inspect the pieces in 3D"],
 
   // legal & footer
-  "legal.draft": ["Bu metin taslaktır ve yer tutucu bilgiler içerir. Yayından önce hukuk danışmanınız tarafından gözden geçirilmelidir.", "This text is a draft with placeholder details. Have it reviewed by your legal adviser before publishing."],
   "legal.updated": ["Son güncelleme: {d}", "Last updated: {d}"],
   "legal.kvkk": ["KVKK Aydınlatma Metni", "Personal Data Notice (KVKK)"],
   "legal.privacy": ["Gizlilik Politikası", "Privacy Policy"],

@@ -38,7 +38,7 @@ export const optText = (key) => {
 export const dimsText = (id, seats = 6) => (isDining(id) ? diningDims(seats) : PRODUCTS[id].dims);
 
 // quote list: [{ id, fid, ok, img, qty }]
-const KEY = "expo-list3";
+const KEY = "neopruva-list3";
 const listeners = new Set();
 export const quote = {
   items: store.get(KEY, []).filter((i) => PRODUCTS[i.id] && PRODUCTS[i.id].kind === "f"),

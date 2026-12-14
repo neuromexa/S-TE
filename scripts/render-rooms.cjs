@@ -35,7 +35,7 @@ const PER_ROOM = {
     const p = await b.newPage({ viewport: { width: 1400, height: 900 }, locale: "tr-TR" });
     p.on("pageerror", (e) => console.log("ERR", e.message));
     await p.goto(BASE + "/");
-    await p.evaluate(() => (localStorage.clear(), localStorage.setItem("expo-cookie-ok", "true")));
+    await p.evaluate(() => (localStorage.clear(), localStorage.setItem("neopruva-cookie-ok", "true")));
     await p.goto(`${BASE}/oda?mekan=${slug}&render=1`);
     await p.waitForFunction(() => window.__engine && window.__engine.builder && window.__engine.builder.items.length > 0, null, { timeout: 90000 });
     // wait until every preset piece has landed (their drop animations run slowly in a software GPU)

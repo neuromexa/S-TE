@@ -448,7 +448,7 @@ a.roomc:hover img{transform:scale(1.05)}
 .about figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--leaf);aspect-ratio:3/2;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .about figure img{display:block;width:100%;height:100%;object-fit:cover}
 .about .lead{margin-bottom:16px}
-.placeholder{padding:14px 16px;border-radius:16px;border:2px dashed var(--line-strong);color:var(--mute);font-size:15px}
+.aintro{margin-top:20px;max-width:60ch}.aintro p{margin:0 0 12px;font-size:17px}
 @media(max-width:860px){.about .ahg{grid-template-columns:minmax(0,1fr)}}
 .nf{padding:clamp(64px,10vw,140px) 0;text-align:center}
 .nf .big{font-family:var(--fd);font-size:clamp(120px,20vw,220px);line-height:.9;color:var(--accent);-webkit-text-stroke:3px var(--ink);text-shadow:8px 8px 0 var(--ink)}
