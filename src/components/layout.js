@@ -13,7 +13,7 @@ export const LEGAL = [
 ];
 
 const logo = (dark = false) =>
-  `<a class="logo" href="/" aria-label="${esc(BRAND.name)}, ${esc(t("nav.home"))}"><img src="${dark ? BRAND.logoDark : BRAND.logo}" alt="${esc(BRAND.name)}" width="198" height="25"></a>`;
+  `<a class="logo" href="/" aria-label="${esc(BRAND.name)}, ${esc(t("nav.home"))}"><img src="${dark ? BRAND.logoDark : BRAND.logo}" alt="${esc(BRAND.name)}" width="211" height="34"></a>`;
 
 function navLinks() {
   return `

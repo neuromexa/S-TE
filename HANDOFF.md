@@ -12,7 +12,7 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 - **Teslim alışkanlığı:** Her büyük turda iki zip üretilir ve kullanıcıya gönderilir:
   - `expo-netlify-vN.zip` = `dist/` içeriği (`npm run build` sonrası)
   - `expo-site-vN.zip` = `git archive HEAD` (kaynak)
-  - Son sürüm: **v12**. Zip'ler `.gitignore`'da.
+  - Son sürüm: **v13**. Zip'ler `.gitignore`'da.
 
 ## Teknoloji
 
@@ -98,6 +98,12 @@ Kullanıcı "odalar neden her türlü yapay duruyor" dedi; A + B yapıldı:
   doldurulunca kendiliğinden görünür (iletişim satırları, showroom/harita bandı, yasal metin satırları).
 - Yasal metinler doldurulup taslak uyarısı kaldırıldı; yine de yayından önce hukukçu kontrolü önerilir.
 - Teklif formu: Vercel'de `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` yoksa form e-posta uygulamasına devreder.
+
+## Logo güncellemesi (v13)
+
+- Tasarımcıdan gelen güncel paket: yalnızca yatay logolar değişti (yazı ikona göre dikeyde ortalandı).
+  `public/brand/` dosyaları paketten olduğu gibi kopyalandı; v11'deki "ikonu küçültme" düzeltmesi geri alındı.
+  Favicon, paylaşım görseli ve diğer dosyalar paketle aynı.
 
 ## Kalite (v12)
 
