@@ -12,7 +12,7 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 - **Teslim alışkanlığı:** Her büyük turda iki zip üretilir ve kullanıcıya gönderilir:
   - `expo-netlify-vN.zip` = `dist/` içeriği (`npm run build` sonrası)
   - `expo-site-vN.zip` = `git archive HEAD` (kaynak)
-  - Son sürüm: **v13**. Zip'ler `.gitignore`'da.
+  - Son sürüm: **v14**. Zip'ler `.gitignore`'da.
 
 ## Teknoloji
 
@@ -98,6 +98,19 @@ Kullanıcı "odalar neden her türlü yapay duruyor" dedi; A + B yapıldı:
   doldurulunca kendiliğinden görünür (iletişim satırları, showroom/harita bandı, yasal metin satırları).
 - Yasal metinler doldurulup taslak uyarısı kaldırıldı; yine de yayından önce hukukçu kontrolü önerilir.
 - Teklif formu: Vercel'de `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` yoksa form e-posta uygulamasına devreder.
+
+## Bakım sayfası ve B2B metinler (v14)
+
+- `src/main.js` yalnızca fontları yükler ve ya `src/site.js`'i (tam site) ya `src/maintenance.js`'i açar.
+  Üretim derlemesinde bakım **açık**; `VITE_MAINTENANCE=off` ile kapanır (README'de Vercel adımları).
+  `?preview=1` / `?preview=0` tarayıcıda tam siteyi açar/kapatır. İki yükleyici bilerek bir nesnede
+  ayrı fonksiyonlar: if/else yazılınca minifier birleştiriyor ve sitenin CSS'i yüklenmiyordu.
+- Bakım sayfası İngilizce, esprili; mobilya çizimleri SVG (dosyanın içinde), imleçten kaçar, tıklayınca
+  "yakalanır" ve sayaç artar. `prefers-reduced-motion`'da durur. İletişim `brand.js`'ten gelir.
+- `scripts/maintenance.cjs` bakım sayfasını ve önizleme anahtarını test eder (`npm test`'in son adımı).
+- Metinler B2B'ye çevrildi: "Odanı tasarla" → "Mekân planlayıcı", Blog → "Rehber", hero "Projeniz için
+  toptan mobilya.", nasıl çalışır = teklif/numune/sevkiyat, form adet aralıkları 1–20 … 500+, SSS'ye ödeme
+  koşulları ve parçalı sevkiyat eklendi. Yeni bir ticari taahhüt yazılmadı (süre, MOQ, fiyat yok).
 
 ## Logo güncellemesi (v13)
 

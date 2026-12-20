@@ -12,7 +12,7 @@ Bir restoranı, oteli ya da kafeyi döşemek, tek tek ürün satın almaktan far
 
 ## 1. İhtiyacın tanımlanması
 
-Mekânın planı, oturma kapasitesi, konsept ve bütçe aralığı ilk görüşmenin temelidir. Sitemizdeki ürünleri [teklif listesine](/teklif) ekleyerek ya da [oda tasarlayıcıda](/oda) bir yerleşim kurarak ihtiyacınızı somutlaştırabilirsiniz.
+Mekânın planı, oturma kapasitesi, konsept ve bütçe aralığı ilk görüşmenin temelidir. Sitemizdeki ürünleri [teklif listesine](/teklif) ekleyerek ya da [mekân planlayıcıda](/oda) bir yerleşim kurarak ihtiyacınızı somutlaştırabilirsiniz.
 
 ## 2. Seçenekler ve numuneler
 
@@ -40,7 +40,7 @@ Furnishing a restaurant, hotel or café is different from buying single pieces. 
 
 ## 1. Defining the need
 
-The floor plan, seating capacity, concept and budget range are the basis of the first conversation. You can make your needs concrete by adding pieces to the [quote list](/teklif) or building a layout in the [room designer](/oda).
+The floor plan, seating capacity, concept and budget range are the basis of the first conversation. You can make your needs concrete by adding pieces to the [quote list](/teklif) or building a layout in the [space planner](/oda).
 
 ## 2. Options and samples
 

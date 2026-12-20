@@ -30,7 +30,7 @@ Lobi mobilyası gün boyu kullanılır. Ticari kullanıma uygun, aşınma değer
 
 ## Önceden görün
 
-[Oda tasarlayıcıda](/oda?mekan=otel-lobisi) otel lobisi ortamını seçip kanepe ve sandalyeleri yerleştirerek farklı düzenleri deneyebilirsiniz.
+[Mekân planlayıcıda](/oda?mekan=otel-lobisi) otel lobisi ortamını seçip kanepe ve sandalyeleri yerleştirerek farklı düzenleri deneyebilirsiniz.
 ===EN===
 A hotel lobby does many jobs at once: guests wait to check in, business meetings happen, some people work on laptops. Well-planned seating serves all these uses without them disturbing each other.
 
@@ -54,4 +54,4 @@ Lobby furniture is used all day. Choose fabrics rated for commercial use with hi
 
 ## See it first
 
-In the [room designer](/oda?mekan=otel-lobisi) you can pick the hotel lobby, place sofas and chairs and try different layouts.
+In the [space planner](/oda?mekan=otel-lobisi) you can pick the hotel lobby, place sofas and chairs and try different layouts.

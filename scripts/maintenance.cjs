@@ -53,6 +53,9 @@ const check = (ok, what) => (ok ? console.log("  ok   ", what) : (fails.push(wha
     await p.goto(BASE + "/?preview=1");
     await p.waitForSelector("header.top .logo");
     check((await p.locator(".m-hero").count()) === 0, "?preview=1 shows the full site");
+    await p.waitForFunction(() => getComputedStyle(document.body).backgroundColor !== "rgba(0, 0, 0, 0)", null, { timeout: 5000 }).catch(() => {});
+    check((await p.evaluate(() => getComputedStyle(document.body).backgroundColor)) === "rgb(255, 244, 226)", "the full site is styled in preview (its CSS loads)");
+    check((await p.evaluate(() => getComputedStyle(document.querySelector("header.top")).position)) !== "static", "header has its layout");
     await p.goto(BASE + "/mobilya");
     await p.waitForSelector("header.top .logo");
     check(true, "preview is remembered on other pages");

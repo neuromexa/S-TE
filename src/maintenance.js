@@ -145,7 +145,7 @@ function page() {
     </div>
     <div class="mf-col">
       <h3>Coming soon</h3>
-      <p>Full catalogue · 3D product viewer · room designer · online quote list</p>
+      <p>Full catalogue · 3D product viewer · space planner · online quote list</p>
     </div>
   </div>
   <div class="m-wrap mf-legal">

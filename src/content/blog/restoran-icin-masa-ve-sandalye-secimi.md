@@ -36,7 +36,7 @@ Sandalye ayaklarının zemine bastığı noktalarda koruyucu pabuçlar, dikiş y
 
 ## 7. Konsept bütünlüğü
 
-Masa, sandalye ve aydınlatma aynı hikâyeyi anlatmalı. Seçtiğiniz takımları [oda tasarlayıcıda](/oda?mekan=restoran) restoran ortamına yerleştirip kumaş ve tablaları değiştirerek bütünü önceden görebilirsiniz.
+Masa, sandalye ve aydınlatma aynı hikâyeyi anlatmalı. Seçtiğiniz takımları [mekân planlayıcıda](/oda?mekan=restoran) restoran ortamına yerleştirip kumaş ve tablaları değiştirerek bütünü önceden görebilirsiniz.
 
 > Kısa liste: ölçülü plan, doğru yükseklik, karışık masa boyları, test değeri belli kumaş, dayanıklı tabla, kolay bakım ve tutarlı bir konsept.
 ===EN===
@@ -68,6 +68,6 @@ Protective glides on chair feet, seams that do not trap dirt and upholstery that
 
 ## 7. A consistent concept
 
-Tables, chairs and lighting should tell the same story. You can place the sets in a restaurant in the [room designer](/oda?mekan=restoran) and change fabrics and tops to see the whole picture in advance.
+Tables, chairs and lighting should tell the same story. You can place the sets in a restaurant in the [space planner](/oda?mekan=restoran) and change fabrics and tops to see the whole picture in advance.
 
 > Checklist: a measured plan, the right heights, mixed table sizes, fabric with a known test value, a durable top, easy maintenance and a consistent concept.

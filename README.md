@@ -8,8 +8,25 @@ hazır görsellerle hızlı açılır.
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # dist/ (+ sitemap.xml, robots.txt)
-npm test         # tüm sayfaları tarar + 9 etkileşim akışını dener (Playwright)
+npm test         # tüm sayfaları tarar, 9 etkileşim akışını ve bakım sayfasını dener (Playwright)
 ```
+
+## Bakım modu ("Back soon" sayfası) ve Vercel
+
+Ürünler hazır olana kadar canlı sitede tek dilli (İngilizce) bir bakım sayfası açılır
+(`src/maintenance.js`): uçuşan, imleçten kaçan mobilyalar, iletişim ve footer. Her adres bu sayfayı gösterir.
+
+- **Varsayılan: açık.** Vercel'e bağladığınızda hiçbir ayar yapmadan bakım sayfası yayına çıkar.
+- **Gerçek siteyi açmak:** Vercel → Project → Settings → Environment Variables →
+  `VITE_MAINTENANCE` = `off` ekleyin, sonra Deployments → son sürüm → Redeploy.
+  Bakıma geri dönmek için değişkeni silip yeniden yayınlayın.
+- **Bakımdayken gerçek siteye bakmak:** adresin sonuna `?preview=1` ekleyin (o tarayıcı hatırlar),
+  `?preview=0` ile bakım sayfasına dönün. Bu bir şifre değildir; adresi bilen herkes bakabilir.
+- `npm run dev` gerçek siteyi açar; bakım sayfasını görmek için `VITE_MAINTENANCE=on npm run dev`.
+- Bakımdayken `sitemap.xml` yalnızca ana sayfayı listeler.
+
+Vercel'e bağlama: Vercel → Add New → Project → GitHub'dan bu depoyu seçin → Deploy.
+Ayarlar `vercel.json`'da hazır (Vite, `npm run build`, `dist`). Alan adı: Project → Settings → Domains.
 
 ## Sayfalar
 

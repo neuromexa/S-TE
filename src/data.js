@@ -9,8 +9,8 @@
 export const Be = (...a) => a;
 
 export const CATS = [
-  { id: "yemek-takimlari", name: Be("Yemek takımları", "Dining sets"), lead: Be("Masa ve sandalyeleriyle komple takımlar. Tablayı, metali, kumaşı ve kişi sayısını siz seçin.", "Complete sets of table and chairs. You choose the top, the metal, the fabric and the number of seats.") },
-  { id: "oturma", name: Be("Koltuk ve kanepe", "Sofas and chairs"), lead: Be("Lobi, lounge ve bekleme alanları için kanepe ve sandalyeler; her biri istediğiniz kumaşla.", "Sofas and chairs for lobbies, lounges and waiting areas, each in the fabric you want.") },
+  { id: "yemek-takimlari", name: Be("Yemek takımları", "Dining sets"), lead: Be("Masa ve sandalyeleriyle komple takımlar. Tabla, metal, kumaş ve kişi sayısı projeye göre belirlenir.", "Complete table and chair sets. Top, metal, fabric and seat count are specified per project.") },
+  { id: "oturma", name: Be("Koltuk ve kanepe", "Sofas and chairs"), lead: Be("Lobi, lounge ve bekleme alanları için kanepe ve sandalyeler; kumaşlar projeye göre seçilir.", "Sofas and chairs for lobbies, lounges and waiting areas, upholstered in the fabric your project calls for.") },
 ];
 
 export var

@@ -195,7 +195,7 @@ Sitenin çalışması için tarayıcınızın yerel depolamasında (localStorage
 
 - **neopruva-lang:** seçtiğiniz dil (Türkçe / İngilizce).
 - **neopruva-list3:** teklif listenize eklediğiniz ürünler ve seçenekleri.
-- **neopruva-room4:** oda tasarlayıcıda kurduğunuz düzen.
+- **neopruva-room4:** mekân planlayıcıda kurduğunuz yerleşim.
 - **neopruva-roomimg:** teklif listesinde gösterilen oda görüntüsü.
 - **neopruva-cookie-ok:** bu bilgilendirmeyi kapattığınız.
 
@@ -220,7 +220,7 @@ To work, the site keeps only the following in your browser’s local storage:
 
 - **neopruva-lang:** the language you chose (Turkish / English).
 - **neopruva-list3:** the pieces and options in your quote list.
-- **neopruva-room4:** the layout you built in the room designer.
+- **neopruva-room4:** the layout you built in the space planner.
 - **neopruva-roomimg:** the room image shown in the quote list.
 - **neopruva-cookie-ok:** that you closed this notice.
 
@@ -372,17 +372,17 @@ If you buy as a consumer, your rights under Turkish Consumer Protection Law No. 
     about: true,
     tr: `Adımız iki kelimeden geliyor. **Neo** yeni demek: bugünün ticaretini yeni bir yaklaşımla yapıyoruz. **Pruva**, geminin suyu yaran, yolu açan ucu. Logomuzdaki iki parça bir yapbozun parçaları gibi birbirine oturur; bir yanda üretici, öbür yanda müşteri. Bizim işimiz ikisini eksiksiz eşleştirmek.
 
-Mobilyada bu, doğru masayı, doğru sandalyeyi ve doğru kumaşı doğru mekânla buluşturmak demek. Siteyi de bunun için kurduk: ürünleri 3B inceleyip seçeneklerini belirleyebilir, mekânınıza yerleştirip görebilir ve hepsini tek bir teklif listesinde bize gönderebilirsiniz.
+Mobilyada bu, doğru masayı, doğru sandalyeyi ve doğru kumaşı doğru projeyle buluşturmak demek. Siteyi de satın alma ve proje ekipleri için kurduk: modelleri 3B inceleyip seçeneklerini belirleyebilir, mekân planlayıcıda yerleşimi görebilir ve hepsini adetleriyle tek bir teklif listesinde bize gönderebilirsiniz.
 
 ## Ne yapıyoruz
 
-Restoran, kafe, otel ve konut projeleri için toptan yemek takımları, sandalyeler ve oturma grupları sunuyoruz. Tabla, metal rengi, kumaş ve ölçü seçenekleriyle her projeye uygun çözümler hazırlıyoruz.
+Restoran, kafe, otel ve konut projelerine toptan yemek takımı, sandalye ve oturma grubu tedarik ediyoruz. Tabla, metal rengi, kumaş ve ölçü seçenekleriyle her projeye uygun çözümler hazırlıyoruz.
 
 ## Nasıl çalışıyoruz
 
 1. Ürünleri sitemizde 3B inceleyin, seçeneklerini belirleyin.
-2. Beğendiklerinizi teklif listesine ekleyin ya da oda tasarlayıcıda mekânınızı kurun.
-3. Adet ve proje bilgilerinizi iletin; size özel teklif hazırlayalım.
+2. Ürünleri teklif listesine ekleyin ya da mekân planlayıcıda yerleşiminizi kurun.
+3. Adet, teslim yeri ve proje takviminizi iletin; yazılı proje teklifi hazırlayalım.
 4. Onayınızla üretim planlanır, teslimat projenize göre ayarlanır.
 
 ## Önem verdiklerimiz
@@ -396,17 +396,17 @@ Restoran, kafe, otel ve konut projeleri için toptan yemek takımları, sandalye
 Bir projeniz mi var? [Teklif listenizi](/teklif) oluşturun ya da [iletişim sayfamızdan](/iletisim) yazın; size özel teklifle dönelim.`,
     en: `Our name joins two words. **Neo** means new: we do today’s trade with a new approach. **Pruva** is Turkish for the bow of a ship, the point that cuts the water and opens the way. The two pieces of our logo fit together like a puzzle: the maker on one side, the buyer on the other. Our job is to match them perfectly.
 
-In furniture that means bringing the right table, the right chair and the right fabric to the right space. That is why we built this site: inspect the pieces in 3D, set their options, place them in your space and send everything to us in a single quote list.
+In furniture that means bringing the right table, the right chair and the right fabric to the right project. We built this site for buyers and project teams: inspect the models in 3D, specify their options, see the layout in the space planner and send everything to us, with quantities, in a single quote list.
 
 ## What we do
 
-We supply dining sets, chairs and seating wholesale for restaurants, cafés, hotels and homes. With options for tops, metal finishes, fabrics and sizes, we prepare solutions to suit each project.
+We supply dining sets, chairs and seating wholesale for restaurant, café, hotel and residential projects. With options for tops, metal finishes, fabrics and sizes, we prepare solutions to suit each project.
 
 ## How we work
 
 1. Inspect the pieces in 3D on our site and set their options.
-2. Add what you like to the quote list, or build your space in the room designer.
-3. Send us quantities and project details; we prepare a quote for you.
+2. Add pieces to the quote list, or build your layout in the space planner.
+3. Send us quantities, the delivery address and your timeline; we prepare a written project quote.
 4. Once you approve, production is scheduled and delivery is planned around your project.
 
 ## What matters to us

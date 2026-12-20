@@ -25,5 +25,10 @@ try {
   /* storage blocked: no preview */
 }
 
-if (maintenance && !preview) import("./maintenance.js");
-else import("./site.js");
+// Two separate loaders on purpose: written as if/else, the minifier merges the two imports
+// into one call and Vite then preloads only one page's CSS (the full site came out unstyled).
+const pages = {
+  site: () => import("./site.js"),
+  maintenance: () => import("./maintenance.js"),
+};
+pages[maintenance && !preview ? "maintenance" : "site"]();

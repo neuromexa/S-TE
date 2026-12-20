@@ -18,7 +18,7 @@ export const swatch = (fid, on, attr = "data-f") =>
   `<button type="button" class="swb${on ? " on" : ""}" ${attr}="${fid}" style="background-color:${fid === "orig" ? "#e9e2d6" : FABRICS[fid].hex};${SWATCH_IMG[fid] ? `background-image:url(${SWATCH_IMG[fid]})` : ""}" title="${esc(fabricName(fid))}" aria-label="${esc(fabricName(fid))}" aria-pressed="${!!on}"></button>`;
 
 const TYPES = ["quote", "sample", "dealer", "other"];
-const QTY = ["1–10", "10–50", "50–200", "200+"];
+const QTY = ["1–20", "20–100", "100–500", "500+"];
 
 /**
  * Contact / quote form. variant "contact" adds request type, phone, quantity;
@@ -34,7 +34,7 @@ export function contactForm({ variant = "contact", prefill = "", type = "quote" 
     <label><span>${esc(t("f.phone"))} <small>${esc(t("f.optional"))}</small></span><input name="phone" type="tel" autocomplete="tel"></label>
     <label><span>${esc(t("f.city"))}</span><input name="city" autocomplete="address-level2"></label>
     ${full ? `<label><span>${esc(t("f.qty"))}</span><select name="qty"><option value="">${esc(t("f.qty0"))}</option>${QTY.map((q) => `<option>${q}</option>`).join("")}</select></label>` : `<span></span>`}
-    <label class="full"><span>${esc(t("f.msg"))}</span><textarea name="message" rows="${full ? 5 : 7}">${esc(prefill)}</textarea></label>
+    <label class="full"><span>${esc(t("f.msg"))}</span><textarea name="message" rows="${full ? 5 : 7}" placeholder="${esc(t("f.msgPh"))}">${esc(prefill)}</textarea></label>
     <label class="full chk"><input type="checkbox" name="consent"><span>${t("f.consent", { link: `<a href="/kvkk" target="_blank">${esc(t("f.consentLink"))}</a>` })}</span></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="full fsub"><button class="btn accent" type="submit">${icon("send")}${esc(t("f.send"))}</button><p class="msg" id="fOut" role="status" aria-live="polite"></p></div>
