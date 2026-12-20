@@ -21,7 +21,7 @@ const PLACEHOLDER = /\[[^\]\n]{2,}\]|\{\w+\}|\bundefined\b|\bNaN\b|000 000|\bExp
 
 async function server() {
   if (process.env.BASE) return { base: process.env.BASE, stop: () => {} };
-  execSync("npx vite build", { stdio: "ignore" });
+  execSync("npx vite build", { stdio: "ignore", env: { ...process.env, VITE_MAINTENANCE: "off" } });
   const p = spawn("npx", ["vite", "preview", "--port", "4319", "--strictPort", "--host", "127.0.0.1"], { stdio: "ignore", detached: true });
   const base = "http://127.0.0.1:4319";
   for (let i = 0; i < 60; i++) {

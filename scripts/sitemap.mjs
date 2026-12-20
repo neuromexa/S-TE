@@ -9,7 +9,10 @@ const site = "https://" + BRAND.domain;
 const posts = readdirSync(root + "src/content/blog").filter((f) => f.endsWith(".md"));
 const legal = [...readFileSync(root + "src/content/legal.js", "utf8").matchAll(/^  "(\/[a-z-]+)": \{/gm)].map((m) => m[1]);
 const today = new Date().toISOString().slice(0, 10);
-const pages = [
+// While the "back soon" page is up (every build without VITE_MAINTENANCE=off, see src/main.js)
+// every address shows that one page, so only the home page is listed.
+const maintenance = process.env.VITE_MAINTENANCE !== "off";
+const pages = maintenance ? [["/", 1.0]] : [
   ["/", 1.0],
   ["/mobilya", 0.9],
   ...CATS.map((c) => ["/mobilya/" + c.id, 0.8]),
@@ -31,4 +34,4 @@ ${pages.map(([p, pr, d]) => `  <url><loc>${site}${p}</loc><lastmod>${d || today}
 `;
 writeFileSync(root + "dist/sitemap.xml", xml);
 writeFileSync(root + "dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`);
-console.log(`sitemap.xml: ${pages.length} pages on ${site}`);
+console.log(`sitemap.xml: ${pages.length} pages on ${site}${maintenance ? " (maintenance mode)" : ""}`);

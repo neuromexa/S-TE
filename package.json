@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "render": "node scripts/render.cjs",
     "render:rooms": "node scripts/render-rooms.cjs",
-    "test": "node scripts/smoke.cjs && NOBUILD=1 node scripts/flows.cjs"
+    "test": "node scripts/smoke.cjs && NOBUILD=1 node scripts/flows.cjs && node scripts/maintenance.cjs"
   },
   "dependencies": {
     "@fontsource/onest": "^5.3.2",

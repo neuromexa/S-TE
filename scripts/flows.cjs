@@ -6,7 +6,7 @@ const { spawn, execSync } = require("child_process");
 
 async function server() {
   if (process.env.BASE) return { base: process.env.BASE, stop: () => {} };
-  if (!process.env.NOBUILD) execSync("npx vite build", { stdio: "ignore" });
+  if (!process.env.NOBUILD) execSync("npx vite build", { stdio: "ignore", env: { ...process.env, VITE_MAINTENANCE: "off" } });
   const p = spawn("npx", ["vite", "preview", "--port", "4320", "--strictPort", "--host", "127.0.0.1"], { stdio: "ignore", detached: true });
   const base = "http://127.0.0.1:4320";
   for (let i = 0; i < 60; i++) {
