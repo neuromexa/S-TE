@@ -42,7 +42,7 @@ Ayarlar `vercel.json`'da hazır (Vite, `npm run build`, `dist`). Alan adı: Proj
 | `/hakkimizda`, `/kvkk`, `/gizlilik`, `/cerez-politikasi`, `/kullanim-kosullari`, `/teslimat-ve-iade` | Kurumsal ve yasal sayfalar |
 
 Temiz adresler (History API) kullanılır; sunucu bilinmeyen yolları `index.html`'e yönlendirmelidir:
-Vercel için `vercel.json`, Netlify için `public/_redirects` hazırdır.
+Site Vercel'de yayında; ayarlar `vercel.json`'da. (Bilgi: `public/_redirects` eski Netlify önizlemesinden kaldı, kullanılmıyor.)
 
 ## Neyi nereden değiştiririm?
 
@@ -91,7 +91,7 @@ Project → Settings → Environment Variables:
 | `CONTACT_FROM` | Gönderen, ör. `Neopruva <teklif@neopruva.com>` (Resend'de doğrulanmış alan adı) |
 
 Anahtar yoksa ve `CONTACT_TO` tanımlıysa form ziyaretçinin e-posta uygulamasını hazır mesajla açar.
-Netlify önizlemesinde `/api/contact` çalışmaz; form "gönderilemedi" der.
+Resend değişkenleri girilmediyse form, ziyaretçinin e-posta uygulamasını hazır mesajla açar.
 
 ## Kod yapısı
 
