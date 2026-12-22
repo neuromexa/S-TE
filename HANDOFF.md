@@ -13,19 +13,21 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 
 - **Ne:** Neopruva — restoran, kafe, otel ve konut projelerine **toptan** masa, sandalye ve oturma grubu
   tedarik eden **B2B** site. Katalog + 3B ürün inceleme + mekân planlayıcı (oda tasarlayıcı) + teklif listesi.
-- **Repo:** `neuromexa/S-TE`, çalışma dalı `claude/sharp-wright-b7vu1l`.
-  ⚠️ `main` dalı hâlâ yalnızca "Initial commit" içeriyor. Canlı site bu `claude/...` dalından yayınlanıyor
-  (Vercel'de Settings → Git → Production Branch muhtemelen bu dal). İleride işi `main`'e birleştirip
-  production dalını `main` yapmak düzenli olur — kullanıcıya sorulmadan yapılmaz.
+- **Repo (Claude'un çalıştığı):** `neuromexa/S-TE`, çalışma dalı `claude/sharp-wright-b7vu1l` (`main` boş).
+  **Bu repo Vercel'e bağlı değil.** Canlı siteyi kullanıcı kendisi yayınladı; Claude'un push'ları siteyi
+  değiştirmez. Canlıdaki dosyalar v14 derlemesiyle birebir aynı (22 Aralık'ta kontrol edildi).
 - **Dil:** Kullanıcıyla **Türkçe** konuşulur. Site TR/EN iki dillidir; bakım sayfası yalnızca İngilizce.
 - **Teslim alışkanlığı:** Büyük turlardan sonra build + commit + push, ekran görüntüleri (masaüstü + iPhone 13)
-  ve iki zip: `neopruva-netlify-vN.zip` (= `dist/`), `neopruva-site-vN.zip` (= `git archive HEAD`).
-  Zip'ler `.gitignore`'da. Artık Vercel resmi yayın olduğu için zip'ler yalnızca yedek/arşiv amaçlı.
+  ve zip'ler: **`neopruva-site-vN.zip`** (= `git archive HEAD`, Vercel'e yüklenecek kaynak) ve yedek olarak
+  `neopruva-netlify-vN.zip` (= `dist/`). Zip'ler `.gitignore`'da.
 
-## Yayın: Vercel (resmi)
+## Yayın: Vercel (resmi, kullanıcı yönetiyor)
 
-- GitHub'a push → Vercel otomatik yayınlar. Ayarlar `vercel.json`'da (framework vite, `npm run build`, `dist`,
-  cache başlıkları, SPA rewrite).
+- Yayını **kullanıcı kendisi** yapıyor (Claude'un GitHub bağlantısı üzerinden değil). Vercel kaynak kodu
+  kendisi derliyor: `api/contact` fonksiyonu canlıda çalışıyor, yani hazır `dist` değil kaynak yükleniyor.
+  Ayarlar `vercel.json`'da (framework vite, `npm run build`, `dist`, cache başlıkları, SPA rewrite).
+- **Yeni sürüm akışı:** Claude değişikliği yapar, test eder, push'lar ve kaynak zip'ini
+  (`neopruva-site-vN.zip`) verir → kullanıcı Vercel'e kendisi yükler/yayınlar. Push tek başına siteyi güncellemez.
 - **Bakım modu:** üretim derlemesinde varsayılan **açık**. Tam siteyi herkese açmak için Vercel →
   Settings → Environment Variables → `VITE_MAINTENANCE` = `off` → Redeploy. Geri almak: değişkeni sil + Redeploy.
 - Bakımdayken `sitemap.xml` yalnızca ana sayfayı listeler; `VITE_MAINTENANCE=off` ile 28 sayfa.
@@ -104,14 +106,14 @@ Bu dosyayı yeni sohbetin başında Claude'a ver: "HANDOFF.md'yi oku, kaldığı
 ## Olası sonraki adımlar
 
 - Gerçek ürünlerin eklenmesi (README → "Ürün ekleme"), katalog/ürün görsellerinin yeniden render'ı.
-- `main` dalına birleştirme + Vercel production dalını `main` yapma (kullanıcı onayıyla).
+- İstenirse ileride Vercel'i bu GitHub reposuna bağlayıp push ile otomatik yayın kurulabilir (kullanıcı kararı).
 - Gerçek PBR dokular (Poly Haven / ambientCG) bu ortamın ağ izninde kapalı; izin verilirse eklenebilir.
 
 ## Çalışma kuralları
 
 - Commit sonuna: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` ve oturum linki.
 - Sadece oturumun verdiği `claude/...` dalına push; PR istenmedikçe açılmaz.
-  Not: yeni oturumun dalı farklıysa, Vercel o dalı yayınlamaz — production dalını kullanıcıyla konuş.
+  Push siteyi güncellemez; yayın için kaynak zip'i kullanıcıya verilir.
 - Değişiklik sonrası: `npm test`, masaüstü + iPhone 13 ekran görüntüsü, `npm run build`, commit, push.
 - Kullanıcının kişisel e-posta adresi gizli tutulur; siteye ya da dış servislere yazılmaz.
 - Gerçek şirket bilgisi (telefon, MERSİS vb.) uydurulmaz.
